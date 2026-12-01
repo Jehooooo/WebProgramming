@@ -8,6 +8,7 @@ if (splash && pageShell) {
             splash.classList.add("hidden");
             pageShell.classList.remove("hidden");
             pageShell.classList.add("is-entered");
+            if (typeof syncScrollUi === "function") syncScrollUi();
             if (window.location.hash) {
                 const target = document.querySelector(window.location.hash);
                 if (target) target.scrollIntoView();
@@ -341,3 +342,166 @@ if (searchForm && searchInput) {
         runSearch(false);
     });
 }
+
+const navBand = document.querySelector(".primary-nav-band");
+const primaryNavLinks = document.querySelectorAll('.primary-nav a[href^="#"]');
+const scrollTopFab = document.getElementById("scrollTopFab");
+const trackedTargets = Array.from(primaryNavLinks)
+    .map((link) => document.querySelector(link.getAttribute("href")))
+    .filter(Boolean);
+
+let currentScrollId = 0;
+
+function waitForScrollSettle(scroller = window) {
+    return new Promise((resolve) => {
+        let timeoutId;
+
+        const finish = () => {
+            clearTimeout(timeoutId);
+            scroller.removeEventListener("scrollend", finish);
+            scroller.removeEventListener("scroll", onScroll);
+            resolve();
+        };
+
+        const onScroll = () => {
+            clearTimeout(timeoutId);
+            timeoutId = setTimeout(finish, 110);
+        };
+
+        scroller.addEventListener("scrollend", finish, { once: true });
+        scroller.addEventListener("scroll", onScroll, { passive: true });
+        timeoutId = setTimeout(finish, 110);
+    });
+}
+
+async function scrollIntoViewAsync(element, options) {
+    const result = element.scrollIntoView(options);
+
+    if (result instanceof Promise) {
+        await result;
+        const delta = Math.abs(element.getBoundingClientRect().top - 60);
+        if (options.behavior === "smooth" && delta > 24) {
+            await waitForScrollSettle(window);
+        }
+        return;
+    }
+
+    if (options.behavior === "smooth") {
+        await waitForScrollSettle(window);
+    }
+}
+
+function setActiveNavById(id) {
+    primaryNavLinks.forEach((link) => {
+        const isActive = link.getAttribute("href") === `#${id}`;
+        link.classList.toggle("target-current", isActive);
+        link.setAttribute("aria-current", isActive ? "true" : "false");
+    });
+}
+
+const supportsScrollTargetGroup = CSS.supports("scroll-target-group", "auto");
+
+function syncAriaCurrent() {
+    if (!supportsScrollTargetGroup) return;
+    const currentLink = document.querySelector(".primary-nav a:target-current");
+    primaryNavLinks.forEach((link) => {
+        link.setAttribute("aria-current", link === currentLink ? "true" : "false");
+    });
+}
+
+function syncScrollUi() {
+    const y = window.scrollY;
+    if (navBand) navBand.classList.toggle("is-scrolled", y > 80);
+    if (scrollTopFab) scrollTopFab.classList.toggle("is-visible", y > 260);
+    syncAriaCurrent();
+}
+
+window.addEventListener("scroll", syncScrollUi, { passive: true });
+if (supportsScrollTargetGroup) {
+    document.addEventListener("scrollend", syncAriaCurrent);
+} else if (trackedTargets.length) {
+    const observer = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    setActiveNavById(entry.target.id);
+                }
+            });
+        },
+        { rootMargin: "-35% 0px -55% 0px", threshold: 0 }
+    );
+    trackedTargets.forEach((section) => observer.observe(section));
+}
+
+async function navigateToSection(target, hash) {
+    const scrollId = ++currentScrollId;
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (target.classList.contains("hidden") && searchInput) {
+        searchInput.value = "";
+        clearSearch();
+    }
+
+    const rectTop = target.getBoundingClientRect().top;
+    const directionClass = rectTop < 0 ? "is-arriving-up" : "is-arriving-down";
+
+    trackedTargets.forEach((el) => el.classList.remove("is-arriving-down", "is-arriving-up"));
+    if (!supportsScrollTargetGroup && target.id) {
+        setActiveNavById(target.id);
+    }
+
+    if (hash && window.location.hash !== hash) {
+        history.pushState(null, "", hash);
+    }
+
+    if (target.id === "about") {
+        const result = window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+        if (result instanceof Promise) {
+            await result;
+            if (!reduced && window.scrollY > 20) await waitForScrollSettle(window);
+        } else if (!reduced && window.scrollY > 0) {
+            await waitForScrollSettle(window);
+        }
+    } else {
+        await scrollIntoViewAsync(target, {
+            behavior: reduced ? "auto" : "smooth",
+            block: "start",
+        });
+    }
+
+    if (scrollId !== currentScrollId) return;
+
+    if (!reduced) {
+        void target.offsetWidth;
+        target.classList.add(directionClass);
+        setTimeout(() => {
+            if (scrollId === currentScrollId) {
+                target.classList.remove(directionClass);
+            }
+        }, 950);
+    }
+
+    syncAriaCurrent();
+    target.focus({ preventScroll: true });
+}
+
+document.addEventListener("click", (e) => {
+    const link = e.target.closest('a[href^="#"]');
+    if (!link) return;
+    const hash = link.getAttribute("href");
+    if (!hash || hash === "#") return;
+
+    const target = document.querySelector(hash);
+    if (!target) return;
+
+    e.preventDefault();
+    navigateToSection(target, hash);
+});
+
+if (scrollTopFab) {
+    scrollTopFab.addEventListener("click", () => {
+        const topTarget = document.getElementById("about");
+        if (topTarget) navigateToSection(topTarget, "#about");
+    });
+}
+

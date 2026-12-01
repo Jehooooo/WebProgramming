@@ -70,6 +70,10 @@ body {
     scroll-margin-top: 3.75rem;
 }
 
+[tabindex="-1"]:focus:not(:focus-visible) {
+    outline: none;
+}
+
 .splash-emblem {
     position: relative;
     padding: 6px;
@@ -191,6 +195,43 @@ body {
     }
 }
 
+@keyframes arriveFromBelow {
+    0% {
+        opacity: 0.35;
+        transform: translateY(22px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes arriveFromAbove {
+    0% {
+        opacity: 0.35;
+        transform: translateY(-22px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes headingAccentSweep {
+    0% {
+        transform: scaleX(0);
+        opacity: 1;
+    }
+    70% {
+        transform: scaleX(1);
+        opacity: 1;
+    }
+    100% {
+        transform: scaleX(1);
+        opacity: 0;
+    }
+}
+
 @media (prefers-reduced-motion: no-preference) {
     .splash-emblem::after {
         animation: emblemPulse 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
@@ -208,8 +249,56 @@ body {
         animation: fadeSlideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
+    .is-arriving-down {
+        animation: arriveFromBelow 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .is-arriving-up {
+        animation: arriveFromAbove 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .is-arriving-down .numbered-list li,
+    .is-arriving-down .fires-list li,
+    .is-arriving-down .social-channel {
+        animation: arriveFromBelow 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .is-arriving-up .numbered-list li,
+    .is-arriving-up .fires-list li,
+    .is-arriving-up .social-channel {
+        animation: arriveFromAbove 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    :is(.is-arriving-down, .is-arriving-up) :is(.numbered-list li, .fires-list li, .social-channel):nth-child(2) {
+        animation-delay: 0.04s;
+    }
+
+    :is(.is-arriving-down, .is-arriving-up) :is(.numbered-list li, .fires-list li, .social-channel):nth-child(3) {
+        animation-delay: 0.08s;
+    }
+
+    :is(.is-arriving-down, .is-arriving-up) :is(.numbered-list li, .fires-list li, .social-channel):nth-child(4) {
+        animation-delay: 0.12s;
+    }
+
+    :is(.is-arriving-down, .is-arriving-up) :is(.numbered-list li, .fires-list li):nth-child(5) {
+        animation-delay: 0.16s;
+    }
+
+    :is(.is-arriving-down, .is-arriving-up) .heading-bar::after,
+    :is(.is-arriving-down, .is-arriving-up) .social-top > div::after {
+        content: "";
+        display: block;
+        inline-size: 72px;
+        block-size: 2px;
+        margin-block-start: 0.35rem;
+        background-color: var(--gold-500);
+        transform-origin: left center;
+        animation: headingAccentSweep 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
     @supports ((animation-timeline: view()) and (animation-range: entry)) {
-        .portal-body .content-block {
+        .portal-body .content-block:not(.is-arriving-down):not(.is-arriving-up) {
             animation: fadeSlideUp auto linear backwards;
             animation-timeline: view(block);
             animation-range: entry 0% entry 24%;
@@ -439,6 +528,11 @@ body {
     inset-block-start: 0;
     z-index: 40;
     background-color: var(--brand-green);
+    transition: box-shadow 0.22s ease;
+}
+
+.primary-nav-band.is-scrolled {
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
 }
 
 .primary-nav {
@@ -446,6 +540,7 @@ body {
     flex-wrap: wrap;
     align-items: center;
     gap: 0.15rem;
+    scroll-target-group: auto;
 }
 
 .primary-nav a {
@@ -460,7 +555,11 @@ body {
     font-weight: 600;
     letter-spacing: 0.02em;
     white-space: nowrap;
-    transition: background-color 0.15s ease, color 0.15s ease;
+    transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.primary-nav a:active {
+    transform: translateY(1px);
 }
 
 .primary-nav a::after {
@@ -472,7 +571,7 @@ body {
     background-color: var(--gold-400);
     transform: scaleX(0);
     transform-origin: center;
-    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .primary-nav a:hover {
@@ -481,23 +580,14 @@ body {
 }
 
 .primary-nav a:hover::after,
-.page-shell:has(#about:target) .primary-nav a[href="#about"]::after,
-.page-shell:has(#schools:target) .primary-nav a[href="#schools"]::after,
-.page-shell:has(#values:target) .primary-nav a[href="#values"]::after,
-.page-shell:has(#bulletin:target) .primary-nav a[href="#bulletin"]::after,
-.page-shell:has(#contact:target) .primary-nav a[href="#contact"]::after,
-.page-shell:has(#social:target) .primary-nav a[href="#social"]::after {
+.primary-nav a:is(:target-current, .target-current)::after {
     transform: scaleX(1);
 }
 
-.page-shell:has(#about:target) .primary-nav a[href="#about"],
-.page-shell:has(#schools:target) .primary-nav a[href="#schools"],
-.page-shell:has(#values:target) .primary-nav a[href="#values"],
-.page-shell:has(#bulletin:target) .primary-nav a[href="#bulletin"],
-.page-shell:has(#contact:target) .primary-nav a[href="#contact"],
-.page-shell:has(#social:target) .primary-nav a[href="#social"] {
+.primary-nav a:is(:target-current, .target-current) {
     background-color: rgba(0, 0, 0, 0.18);
     color: #ffffff;
+    font-weight: 700;
 }
 
 .scroll-track {
@@ -1343,6 +1433,40 @@ dialog:modal {
 
 .myapp-welcome {
     text-align: center;
+}
+
+.scroll-top-fab {
+    position: fixed;
+    inset-inline-end: clamp(1rem, 2vw, 1.75rem);
+    inset-block-end: clamp(1rem, 2vw, 1.75rem);
+    z-index: 35;
+    inline-size: 42px;
+    block-size: 42px;
+    border: none;
+    border-radius: 2px;
+    background-color: var(--brand-green);
+    color: var(--gold-400);
+    font-size: 1.1rem;
+    font-weight: 800;
+    line-height: 1;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(14px);
+    transition: opacity 0.22s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.15s ease;
+}
+
+.scroll-top-fab.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.scroll-top-fab:hover {
+    background-color: var(--brand-green-dark);
+    transform: translateY(-2px);
 }
 
 @media (max-width: 1040px) {

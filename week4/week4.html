@@ -80,7 +80,7 @@
                 <div id="searchStatus" class="search-status" role="status" aria-live="polite"></div>
             </div>
 
-            <section class="hero-band content-block" id="about" aria-labelledby="hero-heading">
+            <section class="hero-band content-block" id="about" tabindex="-1" aria-labelledby="hero-heading">
                 <div class="band-inner hero-grid">
                     <div class="hero-text">
                         <span class="section-eyebrow">116 Years of Faith &amp; Service</span>
@@ -117,7 +117,7 @@
                 <div class="band-inner">
                     <div class="editorial-layout">
                         <div class="editorial-main">
-                            <section class="editorial-section content-block" id="schools"
+                            <section class="editorial-section content-block" id="schools" tabindex="-1"
                                 aria-labelledby="schools-heading">
                                 <div class="heading-bar">
                                     <span class="section-eyebrow">Academics</span>
@@ -165,7 +165,7 @@
 
                             <hr class="section-rule">
 
-                            <section class="editorial-section content-block" id="values"
+                            <section class="editorial-section content-block" id="values" tabindex="-1"
                                 aria-labelledby="values-heading">
                                 <div class="heading-bar">
                                     <span class="section-eyebrow">Core Identity</span>
@@ -212,7 +212,8 @@
                             </section>
                         </div>
 
-                        <aside class="editorial-rail content-block" id="bulletin" aria-labelledby="bulletin-heading">
+                        <aside class="editorial-rail content-block" id="bulletin" tabindex="-1"
+                            aria-labelledby="bulletin-heading">
                             <div class="heading-bar">
                                 <span class="section-eyebrow">Live Updates</span>
                                 <h2 id="bulletin-heading">Campus Bulletin</h2>
@@ -267,7 +268,7 @@
 
                     <hr class="section-rule major-rule">
 
-                    <div class="contact-layout" id="contact">
+                    <div class="contact-layout" id="contact" tabindex="-1">
                         <section class="editorial-section content-block" aria-labelledby="inquiry-heading">
                             <div class="heading-bar">
                                 <span class="section-eyebrow">Campus Support</span>
@@ -393,7 +394,7 @@
             </div>
         </main>
 
-        <footer class="site-footer" id="social">
+        <footer class="site-footer" id="social" tabindex="-1">
             <div class="band-inner">
                 <section class="social-band" aria-labelledby="social-heading">
                     <div class="social-top">
@@ -473,6 +474,8 @@
                 </div>
             </div>
         </footer>
+
+        <button type="button" id="scrollTopFab" class="scroll-top-fab" aria-label="Scroll back to top">&uarr;</button>
     </div>
 
     <dialog id="myAppDialog" class="myapp-dialog" closedby="any" aria-label="Account Sign Up and Login">
