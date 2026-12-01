@@ -75,7 +75,7 @@ body {
     display: none !important;
 }
 
-/* Splash Loading Screen (from Step-by-Step Slides) */
+/* Splash screen */
 .splash-screen {
     min-block-size: 100dvh;
     display: grid;
@@ -299,111 +299,55 @@ body {
     margin-block-start: 0.15rem;
 }
 
-/* 3-Column Main Layout (Identical to Week 2 & 3) */
+/* Header navigation */
+.header-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    padding-block: 0.75rem;
+    padding-inline: clamp(1.25rem, 3vw, 2.25rem);
+    background: rgba(0, 0, 0, 0.16);
+    border-block-start: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.header-nav a {
+    display: inline-flex;
+    align-items: center;
+    padding-block: 0.48rem;
+    padding-inline: 0.85rem;
+    border-radius: var(--radius-sm);
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.88rem;
+    border: 1px solid transparent;
+    transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+}
+
+.header-nav a:hover {
+    background-color: var(--ucc-gold-400);
+    color: #0b3b24;
+    transform: translateY(-1px);
+}
+
+.page-shell:has(#about:target) .header-nav a[href="#about"],
+.page-shell:has(#schools:target) .header-nav a[href="#schools"],
+.page-shell:has(#values:target) .header-nav a[href="#values"],
+.page-shell:has(#contact:target) .header-nav a[href="#contact"],
+.page-shell:has(#social:target) .header-nav a[href="#social"] {
+    background-color: var(--ucc-gold-400);
+    color: #0b3b24;
+    font-weight: 700;
+}
+
+/* Main layout */
 .main-layout {
     display: grid;
-    grid-template-columns: 240px minmax(0, 1fr) 330px;
+    grid-template-columns: minmax(0, 1fr) 340px;
     gap: 1.5rem;
     align-items: start;
-}
-
-/* Left Sidebar - Links */
-.left-sidebar {
-    background-color: var(--surface);
-    border: 1px solid var(--border-subtle);
-    border-block-start: 4px solid var(--ucc-green-700);
-    border-radius: var(--radius-lg);
-    padding: 1.35rem;
-    box-shadow: var(--shadow-sm);
-    position: sticky;
-    inset-block-start: 1.25rem;
-}
-
-.left-sidebar h2,
-.left-sidebar h3 {
-    color: var(--ucc-green-900);
-    margin-block: 0 1rem;
-    font-size: 1.05rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    text-align: left;
-    padding-block-end: 0.6rem;
-    border-block-end: 2px solid var(--ucc-green-100);
-}
-
-.sidebar-nav {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    margin: 0;
-}
-
-.left-sidebar a,
-.left-sidebar .sidebar-btn {
-    display: flex;
-    align-items: safe center;
-    justify-content: space-between;
-    inline-size: 100%;
-    font-family: inherit;
-    text-align: left;
-    cursor: pointer;
-    background-color: var(--ucc-green-50);
-    color: var(--ucc-green-900);
-    padding-block: 0.7rem;
-    padding-inline: 0.95rem;
-    border-radius: var(--radius-sm);
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 0.93rem;
-    border: 1px solid transparent;
-    transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease, border-color 0.18s ease;
-}
-
-.left-sidebar a:hover,
-.left-sidebar .sidebar-btn:hover {
-    background-color: var(--banner-mid);
-    color: #ffffff;
-    transform: translateX(3px);
-    text-decoration: none;
-}
-
-.left-sidebar a.app-link,
-.left-sidebar .sidebar-btn.app-link {
-    background-color: var(--ucc-gold-100);
-    border-color: rgba(212, 160, 23, 0.45);
-    font-weight: 700;
-}
-
-.left-sidebar a.app-link:hover,
-.left-sidebar .sidebar-btn.app-link:hover {
-    background-color: var(--banner-mid);
-    border-color: var(--banner-mid);
-    color: #ffffff;
-}
-
-.left-sidebar a[aria-current="page"],
-.page-shell:has(#about:target) .left-sidebar a[href="#about"],
-.page-shell:has(#schools:target) .left-sidebar a[href="#schools"],
-.page-shell:has(#values:target) .left-sidebar a[href="#values"],
-.page-shell:has(#contact:target) .left-sidebar a[href="#contact"],
-.page-shell:has(#social:target) .left-sidebar a[href="#social"] {
-    background-color: var(--banner-start);
-    color: #ffffff;
-    border-inline-start: 4px solid var(--ucc-gold-400);
-    font-weight: 700;
-}
-
-.page-shell:has(#about:target, #schools:target, #values:target, #contact:target, #social:target) .left-sidebar a[aria-current="page"] {
-    background-color: var(--ucc-green-50);
-    color: var(--ucc-green-900);
-    border-inline-start: 1px solid transparent;
-    font-weight: 600;
-}
-
-.page-shell:has(#about:target, #schools:target, #values:target, #contact:target, #social:target) .left-sidebar a[aria-current="page"]:hover {
-    background-color: var(--banner-mid);
-    color: #ffffff;
 }
 
 section[id] {
@@ -1073,14 +1017,12 @@ dialog::backdrop {
     margin: 0;
 }
 
-/* Responsive Breakpoints */
-@media (max-width: 1080px) {
+@media (max-width: 960px) {
     .main-layout {
-        grid-template-columns: 220px minmax(0, 1fr);
+        grid-template-columns: 1fr;
     }
 
     .right-sidebar {
-        grid-column: 1 / -1;
         position: static;
     }
 
@@ -1090,14 +1032,6 @@ dialog::backdrop {
 }
 
 @media (max-width: 760px) {
-    .main-layout {
-        grid-template-columns: 1fr;
-    }
-
-    .left-sidebar {
-        position: static;
-    }
-
     .header-actions {
         margin-inline-start: 0;
         inline-size: 100%;

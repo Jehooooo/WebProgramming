@@ -1,4 +1,3 @@
-// 0. Splash Screen (Shows for 2 seconds before revealing the whole UCC main page)
 const splash = document.getElementById("splash");
 const pageShell = document.getElementById("pageShell");
 
@@ -10,10 +9,9 @@ if (splash && pageShell) {
             const target = document.querySelector(window.location.hash);
             if (target) target.scrollIntoView();
         }
-    }, 2000);
+    }, 1000);
 }
 
-// 1. Dark / Light Theme Switch (synced via localStorage "theme" with MyApp)
 const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
 const themeToggle = document.getElementById("themeToggle");
 const darkMedia = window.matchMedia("(prefers-color-scheme: dark)");
@@ -41,7 +39,7 @@ if (themeToggle) {
         const rendered = getStoredScheme() ?? system;
         const target = rendered === "dark" ? "light" : "dark";
 
-        try { localStorage.setItem("theme", target); } catch (e) { /* ignore */ }
+        try { localStorage.setItem("theme", target); } catch (e) { }
         applyScheme(target);
     });
 }
@@ -52,7 +50,6 @@ window.addEventListener("storage", (e) => {
     }
 });
 
-// 2. MyApp Modal Popup (Register, Login & Welcome screens from slide tutorial)
 const myAppDialog = document.getElementById("myAppDialog");
 const closeMyApp = document.getElementById("closeMyApp");
 const modalScreens = document.querySelectorAll(".modal-screen");
@@ -98,18 +95,17 @@ document.querySelectorAll("[data-open-myapp]").forEach((btn) => {
 if (closeMyApp && myAppDialog) {
     closeMyApp.addEventListener("click", () => myAppDialog.close());
 
-    // Fallback for browsers without native <dialog closedby="any"> support (e.g. Safari)
     if (!("closedBy" in HTMLDialogElement.prototype)) {
         myAppDialog.addEventListener("click", (event) => {
             if (event.target !== myAppDialog) return;
             const rect = myAppDialog.getBoundingClientRect();
-            const isDialogContent = (
+            const inside = (
                 rect.top <= event.clientY &&
                 event.clientY <= rect.top + rect.height &&
                 rect.left <= event.clientX &&
                 event.clientX <= rect.left + rect.width
             );
-            if (!isDialogContent) {
+            if (!inside) {
                 myAppDialog.close();
             }
         });
@@ -184,7 +180,6 @@ if (logForm) {
     });
 }
 
-// 3. Interactive Notice Publishing (prepends new notice to Latest Bulletins)
 const noticeForm = document.getElementById("noticeForm");
 const noticeStatus = document.getElementById("noticeStatus");
 const bulletinFeed = document.getElementById("bulletinFeed");
@@ -208,7 +203,6 @@ if (noticeForm) {
     });
 }
 
-// 4. Interactive Contact Inquiry Confirmation
 const contactForm = document.getElementById("contactForm");
 const contactStatus = document.getElementById("contactStatus");
 
