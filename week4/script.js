@@ -339,23 +339,32 @@ if (searchForm && searchInput) {
 }
 
 const navBand = document.querySelector(".primary-nav-band");
-const primaryNavLinks = document.querySelectorAll('.primary-nav a[href^="#"]');
+const primaryNavLinks = Array.from(document.querySelectorAll('.primary-nav a[href^="#"]'));
 const scrollTopFab = document.getElementById("scrollTopFab");
-const trackedTargets = Array.from(primaryNavLinks)
+const trackedTargets = primaryNavLinks
     .map((link) => document.querySelector(link.getAttribute("href")))
     .filter(Boolean);
+const scrollFlowIds = ["about", "identity", "programs", "facilities", "campuses", "contact"];
+const supportsScrollTimeline = CSS.supports("animation-timeline", "scroll()");
 
 let currentScrollId = 0;
 let activeScrollRaf = 0;
+let lockedNavId = null;
+let lastScrollAnimEnd = 0;
+let lastNavScrolled = false;
+let lastFabVisible = false;
+let currentActiveId = "";
 
 function cancelActiveScroll() {
     if (activeScrollRaf) {
         cancelAnimationFrame(activeScrollRaf);
         activeScrollRaf = 0;
     }
+    lockedNavId = null;
 }
 
 window.addEventListener("wheel", () => {
+    lockedNavId = null;
     if (activeScrollRaf) {
         currentScrollId++;
         cancelActiveScroll();
@@ -363,6 +372,7 @@ window.addEventListener("wheel", () => {
 }, { passive: true });
 
 window.addEventListener("touchstart", () => {
+    lockedNavId = null;
     if (activeScrollRaf) {
         currentScrollId++;
         cancelActiveScroll();
@@ -370,15 +380,19 @@ window.addEventListener("touchstart", () => {
 }, { passive: true });
 
 function animateScrollTo(targetY, scrollId) {
-    cancelActiveScroll();
+    if (activeScrollRaf) {
+        cancelAnimationFrame(activeScrollRaf);
+        activeScrollRaf = 0;
+    }
 
     const startY = window.scrollY;
     const distance = targetY - startY;
     if (Math.abs(distance) < 2) {
+        lastScrollAnimEnd = performance.now();
         return Promise.resolve(true);
     }
 
-    const duration = Math.min(820, Math.max(420, 340 + Math.abs(distance) * 0.34));
+    const duration = Math.min(760, Math.max(380, 300 + Math.abs(distance) * 0.28));
     const startTime = performance.now();
 
     return new Promise((resolve) => {
@@ -396,7 +410,7 @@ function animateScrollTo(targetY, scrollId) {
                 : 1 - Math.pow(-2 * progress + 2, 3) / 2;
 
             window.scrollTo({
-                top: Math.round(startY + distance * eased),
+                top: startY + distance * eased,
                 behavior: "instant",
             });
 
@@ -404,6 +418,7 @@ function animateScrollTo(targetY, scrollId) {
                 activeScrollRaf = requestAnimationFrame(step);
             } else {
                 activeScrollRaf = 0;
+                lastScrollAnimEnd = performance.now();
                 resolve(true);
             }
         };
@@ -413,48 +428,72 @@ function animateScrollTo(targetY, scrollId) {
 }
 
 function setActiveNavById(id) {
+    if (!id || id === currentActiveId) return;
+    currentActiveId = id;
     primaryNavLinks.forEach((link) => {
         const isActive = link.getAttribute("href") === `#${id}`;
-        link.classList.toggle("target-current", isActive);
+        link.classList.toggle("is-active", isActive);
         link.setAttribute("aria-current", isActive ? "true" : "false");
     });
 }
 
-const supportsScrollTargetGroup = CSS.supports("scroll-target-group", "auto");
+function resolveScrollSpyId() {
+    if (lockedNavId) return lockedNavId;
 
-function syncAriaCurrent() {
-    if (!supportsScrollTargetGroup) return;
-    const currentLink = document.querySelector(".primary-nav a:target-current");
-    primaryNavLinks.forEach((link) => {
-        link.setAttribute("aria-current", link === currentLink ? "true" : "false");
-    });
+    const y = window.scrollY;
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    if (y <= 40) return "about";
+    if (maxScroll > 0 && y >= maxScroll - 24) return "contact";
+
+    const navOffset = (navBand ? navBand.offsetHeight : 48) + 90;
+    let activeId = "about";
+
+    for (const id of scrollFlowIds) {
+        const el = document.getElementById(id);
+        if (!el || el.classList.contains("hidden")) continue;
+        if (el.getBoundingClientRect().top <= navOffset) {
+            activeId = id;
+        }
+    }
+
+    return activeId;
 }
+
+let scrollTickQueued = false;
 
 function syncScrollUi() {
+    scrollTickQueued = false;
     const y = window.scrollY;
-    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    document.documentElement.style.setProperty("--scroll-progress", String(Math.min(1, Math.max(0, y / maxScroll))));
-    if (navBand) navBand.classList.toggle("is-scrolled", y > 80);
-    if (scrollTopFab) scrollTopFab.classList.toggle("is-visible", y > 260);
-    syncAriaCurrent();
+
+    if (!supportsScrollTimeline) {
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        document.documentElement.style.setProperty("--scroll-progress", String(Math.min(1, Math.max(0, y / maxScroll))));
+    }
+
+    const navScrolled = y > 80;
+    if (navScrolled !== lastNavScrolled) {
+        lastNavScrolled = navScrolled;
+        if (navBand) navBand.classList.toggle("is-scrolled", navScrolled);
+    }
+
+    const fabVisible = y > 260;
+    if (fabVisible !== lastFabVisible) {
+        lastFabVisible = fabVisible;
+        if (scrollTopFab) scrollTopFab.classList.toggle("is-visible", fabVisible);
+    }
+
+    setActiveNavById(resolveScrollSpyId());
 }
 
-window.addEventListener("scroll", syncScrollUi, { passive: true });
-if (supportsScrollTargetGroup) {
-    document.addEventListener("scrollend", syncAriaCurrent);
-} else if (trackedTargets.length) {
-    const observer = new IntersectionObserver(
-        (entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    setActiveNavById(entry.target.id);
-                }
-            });
-        },
-        { rootMargin: "-35% 0px -55% 0px", threshold: 0 }
-    );
-    trackedTargets.forEach((section) => observer.observe(section));
-}
+window.addEventListener("scroll", () => {
+    if (lockedNavId && !activeScrollRaf && performance.now() - lastScrollAnimEnd > 160) {
+        lockedNavId = null;
+    }
+    if (!scrollTickQueued) {
+        scrollTickQueued = true;
+        requestAnimationFrame(syncScrollUi);
+    }
+}, { passive: true });
 
 function computeTargetY(target) {
     if (target.id === "about") return 0;
@@ -472,12 +511,14 @@ async function navigateToSection(target, hash) {
         clearSearch();
     }
 
-    const startY = window.scrollY;
     const targetY = computeTargetY(target);
-    const directionClass = targetY < startY ? "is-arriving-up" : "is-arriving-down";
 
-    trackedTargets.forEach((el) => el.classList.remove("is-arriving-down", "is-arriving-up"));
-    if (target.id) setActiveNavById(target.id);
+    trackedTargets.forEach((el) => el.classList.remove("is-arrived"));
+    if (target.id) {
+        lockedNavId = target.id;
+        lastScrollAnimEnd = performance.now();
+        setActiveNavById(target.id);
+    }
 
     if (hash && window.location.hash !== hash) {
         history.pushState(null, "", hash);
@@ -487,14 +528,13 @@ async function navigateToSection(target, hash) {
     if (!completed || scrollId !== currentScrollId) return;
 
     void target.offsetWidth;
-    target.classList.add(directionClass);
+    target.classList.add("is-arrived");
     setTimeout(() => {
         if (scrollId === currentScrollId) {
-            target.classList.remove(directionClass);
+            target.classList.remove("is-arrived");
         }
-    }, 980);
+    }, 950);
 
-    syncScrollUi();
     target.focus({ preventScroll: true });
 }
 
