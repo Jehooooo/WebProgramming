@@ -106,6 +106,7 @@ const logForm = document.getElementById("logForm");
 const logMsg = document.getElementById("logMsg");
 const hello = document.getElementById("welcomeText");
 const portalAlert = document.getElementById("alert");
+const portalLoginBtn = document.getElementById("portalLoginBtn");
 
 const getUsers = () => {
     try {
@@ -180,6 +181,7 @@ document.addEventListener("click", (e) => {
     if (id === "logout") {
         currentUser = null;
         if (portalAlert) portalAlert.textContent = "Welcome to UCC San Fernando!";
+        if (portalLoginBtn) portalLoginBtn.textContent = "Portal Login";
         logForm.reset();
         logMsg.textContent = "";
         showScreen("login");
@@ -226,6 +228,7 @@ if (logForm) {
             logMsg.textContent = "";
             hello.textContent = `Welcome, ${user.name}!`;
             if (portalAlert) portalAlert.textContent = `Welcome, ${user.name}!`;
+            if (portalLoginBtn) portalLoginBtn.textContent = user.name;
             showScreen("welcome");
         } else {
             logMsg.textContent = "Wrong email or password";
