@@ -3,13 +3,24 @@ const pageShell = document.getElementById("pageShell");
 
 if (splash && pageShell) {
     setTimeout(() => {
-        splash.classList.add("hidden");
-        pageShell.classList.remove("hidden");
-        if (window.location.hash) {
-            const target = document.querySelector(window.location.hash);
-            if (target) target.scrollIntoView();
+        const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const finishReveal = () => {
+            splash.classList.add("hidden");
+            pageShell.classList.remove("hidden");
+            pageShell.classList.add("is-entered");
+            if (window.location.hash) {
+                const target = document.querySelector(window.location.hash);
+                if (target) target.scrollIntoView();
+            }
+        };
+
+        if (reduced) {
+            finishReveal();
+        } else {
+            splash.classList.add("is-leaving");
+            setTimeout(finishReveal, 420);
         }
-    }, 1000);
+    }, 5000);
 }
 
 const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
@@ -39,7 +50,7 @@ if (themeToggle) {
         const rendered = getStoredScheme() ?? system;
         const target = rendered === "dark" ? "light" : "dark";
 
-        try { localStorage.setItem("theme", target); } catch (e) { }
+        try { localStorage.setItem("theme", target); } catch (e) {}
         applyScheme(target);
     });
 }
@@ -49,6 +60,42 @@ window.addEventListener("storage", (e) => {
         applyScheme(getStoredScheme());
     }
 });
+
+let supportsDisplayTransition;
+function canTransitionDisplay() {
+    if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+    if (!window.CSS?.supports?.("transition-behavior", "allow-discrete") || !document.body) {
+        return false;
+    }
+    const probe = document.createElement("div");
+    probe.style.cssText = "transition: display 1s allow-discrete !important; display: block;";
+    document.body.appendChild(probe);
+    getComputedStyle(probe).display;
+    probe.style.display = "none";
+    supportsDisplayTransition = getComputedStyle(probe).display === "block";
+    probe.remove();
+    return supportsDisplayTransition;
+}
+
+function supportsTopLayerExit() {
+    return window.CSS?.supports?.("overlay", "auto") && canTransitionDisplay();
+}
+
+async function closeTopLayer(element) {
+    if (!supportsTopLayerExit()) {
+        element.setAttribute("data-closing", "");
+        const animations = element.getAnimations({ subtree: true });
+        if (animations.length > 0) {
+            await Promise.race([
+                Promise.allSettled(animations.map((a) => a.finished)),
+                new Promise((r) => setTimeout(r, 600)),
+            ]);
+        }
+        if (!element.hasAttribute("data-closing")) return;
+        element.removeAttribute("data-closing");
+    }
+    element.close();
+}
 
 const myAppDialog = document.getElementById("myAppDialog");
 const closeMyApp = document.getElementById("closeMyApp");
@@ -80,6 +127,7 @@ let currentUser = null;
 document.querySelectorAll("[data-open-myapp]").forEach((btn) => {
     btn.addEventListener("click", () => {
         if (!myAppDialog) return;
+        myAppDialog.removeAttribute("data-closing");
         regMsg.textContent = "";
         logMsg.textContent = "";
         if (currentUser) {
@@ -93,7 +141,12 @@ document.querySelectorAll("[data-open-myapp]").forEach((btn) => {
 });
 
 if (closeMyApp && myAppDialog) {
-    closeMyApp.addEventListener("click", () => myAppDialog.close());
+    closeMyApp.addEventListener("click", () => closeTopLayer(myAppDialog));
+
+    myAppDialog.addEventListener("cancel", (event) => {
+        event.preventDefault();
+        closeTopLayer(myAppDialog);
+    });
 
     if (!("closedBy" in HTMLDialogElement.prototype)) {
         myAppDialog.addEventListener("click", (event) => {
@@ -106,7 +159,7 @@ if (closeMyApp && myAppDialog) {
                 event.clientX <= rect.left + rect.width
             );
             if (!inside) {
-                myAppDialog.close();
+                closeTopLayer(myAppDialog);
             }
         });
     }
@@ -192,6 +245,7 @@ if (noticeForm) {
         const msg = document.getElementById("msg").value.trim();
 
         const entry = document.createElement("p");
+        entry.className = "is-new";
         const strong = document.createElement("strong");
         strong.textContent = `${title} (${dept}): `;
         entry.append(strong, document.createTextNode(msg));

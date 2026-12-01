@@ -93,7 +93,24 @@ section.list-card:target {
     box-shadow: 0 0 0 3px rgba(217, 163, 33, 0.28), var(--shadow-md);
 }
 
-/* Splash Screen */
+.splash-emblem {
+    position: relative;
+    padding: 6px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-500), var(--emerald-950));
+    box-shadow: var(--shadow-md);
+}
+
+.splash-emblem::after {
+    content: "";
+    position: absolute;
+    inset: -10px;
+    border-radius: 50%;
+    border: 2px solid var(--gold-500);
+    opacity: 0;
+    pointer-events: none;
+}
+
 .splash-screen {
     min-block-size: 100dvh;
     display: grid;
@@ -105,13 +122,12 @@ section.list-card:target {
     background:
         radial-gradient(circle at 50% 42%, var(--emerald-soft), transparent 55%),
         var(--bg-page);
+    transition: opacity 0.45s ease, transform 0.45s ease;
 }
 
-.splash-emblem {
-    padding: 6px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--gold-500), var(--emerald-950));
-    box-shadow: var(--shadow-md);
+.splash-screen.is-leaving {
+    opacity: 0;
+    transform: scale(1.03);
 }
 
 .splash-logo {
@@ -158,10 +174,112 @@ section.list-card:target {
     }
 }
 
-/* Unified Glass Sticky Header */
+@keyframes emblemPulse {
+    0% {
+        transform: scale(0.92);
+        opacity: 0.65;
+    }
+    100% {
+        transform: scale(1.26);
+        opacity: 0;
+    }
+}
+
+@keyframes fadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes cardReveal {
+    from {
+        opacity: 0;
+        transform: translateY(28px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes scrollProgress {
+    from {
+        transform: scaleX(0);
+    }
+    to {
+        transform: scaleX(1);
+    }
+}
+
+@keyframes screenIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .splash-emblem::after {
+        animation: emblemPulse 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    .page-shell.is-entered .hero-layout {
+        animation: fadeSlideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .page-shell.is-entered .stat-tile {
+        animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .page-shell.is-entered .stat-tile:nth-child(2) { animation-delay: 0.06s; }
+    .page-shell.is-entered .stat-tile:nth-child(3) { animation-delay: 0.12s; }
+    .page-shell.is-entered .stat-tile:nth-child(4) { animation-delay: 0.18s; }
+
+    .modal-screen:not(.hidden) {
+        animation: screenIn 0.24s ease-out both;
+    }
+
+    .bulletin-feed p.is-new {
+        animation: fadeSlideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+        .content-band .list-card {
+            animation: cardReveal auto linear backwards;
+            animation-timeline: view(block);
+            animation-range: entry 0% entry 35%;
+        }
+    }
+}
+
 .top-stripe {
+    position: relative;
     block-size: 4px;
     background: linear-gradient(90deg, var(--emerald-950) 0%, #176d44 55%, var(--gold-500) 100%);
+    overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+        .top-stripe::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, var(--gold-500), #fde68a);
+            transform-origin: left center;
+            animation: scrollProgress auto linear both;
+            animation-timeline: scroll(root block);
+        }
+    }
 }
 
 .site-header {
@@ -228,6 +346,7 @@ section.list-card:target {
 }
 
 .header-nav a {
+    position: relative;
     white-space: nowrap;
     padding: 0.42rem 0.65rem;
     border-radius: var(--radius-sm);
@@ -235,12 +354,35 @@ section.list-card:target {
     text-decoration: none;
     font-size: 0.85rem;
     font-weight: 600;
-    transition: color 0.15s ease, background-color 0.15s ease;
+    transition: color 0.18s ease, background-color 0.18s ease;
+}
+
+.header-nav a::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0.55rem;
+    inset-block-end: 2px;
+    block-size: 2px;
+    border-radius: 2px;
+    background-color: var(--gold-500);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .header-nav a:hover {
     color: var(--emerald-900);
     background-color: var(--emerald-soft);
+}
+
+.header-nav a:hover::after,
+.page-shell:has(#about:target) .header-nav a[href="#about"]::after,
+.page-shell:has(#schools:target) .header-nav a[href="#schools"]::after,
+.page-shell:has(#values:target) .header-nav a[href="#values"]::after,
+.page-shell:has(#bulletin:target) .header-nav a[href="#bulletin"]::after,
+.page-shell:has(#contact:target) .header-nav a[href="#contact"]::after,
+.page-shell:has(#social:target) .header-nav a[href="#social"]::after {
+    transform: scaleX(1);
 }
 
 .page-shell:has(#about:target) .header-nav a[href="#about"],
@@ -559,6 +701,11 @@ section.list-card:target {
     block-size: auto;
     aspect-ratio: 16 / 10;
     object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.featured-figure:hover #img1 {
+    transform: scale(1.04);
 }
 
 .featured-figure figcaption {
@@ -597,6 +744,13 @@ section.list-card:target {
     box-shadow: var(--shadow-xs);
     display: flex;
     flex-direction: column;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.stat-tile:hover {
+    transform: translateY(-3px);
+    border-color: var(--gold-500);
+    box-shadow: var(--shadow-md);
 }
 
 .stat-tile dt {
@@ -762,6 +916,13 @@ section.list-card:target {
     border-radius: var(--radius-md);
     background-color: var(--emerald-tint);
     border: 1px solid var(--border-hairline);
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.numbered-list li:hover {
+    transform: translateX(4px);
+    border-color: var(--gold-500);
+    box-shadow: var(--shadow-xs);
 }
 
 .numbered-list li::before {
@@ -807,6 +968,13 @@ section.list-card:target {
     border-radius: var(--radius-md);
     background-color: var(--emerald-tint);
     border: 1px solid var(--border-hairline);
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fires-list li:hover {
+    transform: translateX(4px);
+    border-color: var(--gold-500);
+    box-shadow: var(--shadow-xs);
 }
 
 .fires-letter {
@@ -822,6 +990,13 @@ section.list-card:target {
     display: grid;
     place-items: center;
     flex-shrink: 0;
+    transition: transform 0.22s ease, background-color 0.22s ease, color 0.22s ease;
+}
+
+.fires-list li:hover .fires-letter {
+    transform: scale(1.08);
+    background-color: var(--emerald-950);
+    color: var(--gold-500);
 }
 
 .fires-list strong {
@@ -1197,7 +1372,6 @@ textarea:user-invalid {
     text-decoration: underline;
 }
 
-/* Modal Dialog */
 .myapp-dialog {
     padding: 0;
     border: none;
@@ -1208,17 +1382,63 @@ textarea:user-invalid {
     inline-size: 100%;
     overflow: auto;
     box-shadow: var(--shadow-md);
+    opacity: 0;
+    transition-property: opacity, transform, display, overlay;
+    transition-duration: 0.28s;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .myapp-dialog {
+        transform: translateY(14px) scale(0.94);
+    }
+}
+
+:is(.myapp-dialog[open]):where(:not([data-closing])) {
+    opacity: 1;
+
+    @starting-style {
+        opacity: 0;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        transform: translateY(0) scale(1);
+
+        @starting-style {
+            transform: translateY(14px) scale(0.94);
+        }
+    }
+
+    &::backdrop {
+        background-color: rgba(8, 22, 15, 0.6);
+
+        @starting-style {
+            background-color: rgba(8, 22, 15, 0);
+        }
+    }
 }
 
 dialog:modal {
     overscroll-behavior: contain;
 }
 
-dialog::backdrop {
-    background-color: rgba(8, 22, 15, 0.6);
+.myapp-dialog::backdrop {
+    background-color: rgba(8, 22, 15, 0);
     backdrop-filter: blur(5px);
     overflow: hidden;
     overscroll-behavior: contain;
+    transition-property: background-color, display, overlay;
+    transition-duration: 0.28s;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .myapp-dialog,
+    .myapp-dialog::backdrop {
+        transition-duration: 0.1s;
+    }
 }
 
 .dialog-close {
