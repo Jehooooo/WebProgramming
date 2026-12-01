@@ -65,14 +65,25 @@
         </header>
 
         <nav class="primary-nav-band" aria-label="Primary Links">
-            <div class="band-inner primary-nav">
-                <a href="#about">Home</a>
-                <a href="#identity">About</a>
-                <a href="#programs">Programs</a>
-                <a href="#facilities">Facilities</a>
-                <a href="#news">News</a>
-                <a href="#campuses">Campuses</a>
-                <a href="#contact">Contact</a>
+            <div class="band-inner nav-bar-wrap">
+                <div class="mobile-nav-bar">
+                    <button type="button" id="menuToggle" class="menu-toggle" aria-expanded="false"
+                        aria-controls="primaryNavMenu">
+                        <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+                        <span>Menu</span>
+                    </button>
+                    <span id="mobileActiveLabel" class="mobile-active-label">Home</span>
+                </div>
+
+                <div id="primaryNavMenu" class="primary-nav">
+                    <a href="#about">Home</a>
+                    <a href="#identity">About</a>
+                    <a href="#programs">Programs</a>
+                    <a href="#facilities">Facilities</a>
+                    <a href="#news">News</a>
+                    <a href="#campuses">Campuses</a>
+                    <a href="#contact">Contact</a>
+                </div>
             </div>
             <div class="scroll-track" aria-hidden="true"></div>
         </nav>

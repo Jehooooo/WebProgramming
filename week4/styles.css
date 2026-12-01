@@ -474,6 +474,65 @@ body {
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
 }
 
+.mobile-nav-bar {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    block-size: 46px;
+}
+
+.menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.4rem 0.65rem 0.4rem 0;
+    border: none;
+    background: transparent;
+    color: #ffffff;
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+}
+
+.menu-icon {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    inline-size: 20px;
+    block-size: 18px;
+}
+
+.menu-icon span {
+    display: block;
+    inline-size: 100%;
+    block-size: 2px;
+    background-color: var(--gold-400);
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.menu-toggle[aria-expanded="true"] .menu-icon span:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] .menu-icon span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle[aria-expanded="true"] .menu-icon span:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
+}
+
+.mobile-active-label {
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--gold-400);
+}
+
 .primary-nav {
     display: flex;
     flex-wrap: wrap;
@@ -792,6 +851,11 @@ body {
     align-items: start;
 }
 
+.editorial-main {
+    min-inline-size: 0;
+    container-type: inline-size;
+}
+
 .editorial-layout:not(:has(.content-block:not(.hidden))),
 .editorial-main:not(:has(.content-block:not(.hidden))),
 .contact-layout:not(:has(.content-block:not(.hidden))) {
@@ -883,8 +947,8 @@ body {
 
 .vision-mission-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.25rem 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 1.15rem 1.85rem;
     margin-block-end: 1.25rem;
 }
 
@@ -894,8 +958,8 @@ body {
     margin: 0 0 1.25rem 0;
     border-block: 1px solid var(--rule-color);
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.9rem 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr));
+    gap: 0.85rem 1.25rem;
 }
 
 .values-strip li {
@@ -939,7 +1003,7 @@ body {
     padding: 0;
     margin: 0 0 1.25rem 0;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
     gap: 0.9rem 1.35rem;
 }
 
@@ -1010,7 +1074,7 @@ body {
 
 .program-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
     gap: 1rem 1.5rem;
 }
 
@@ -1064,6 +1128,20 @@ body {
 .editorial-rail {
     background-color: var(--bg-subtle);
     padding: 1.25rem;
+    min-inline-size: 0;
+    container-type: inline-size;
+}
+
+@container (inline-size < 420px) {
+    .portal-form .form-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+@container (inline-size < 580px) {
+    .admission-strip {
+        grid-template-columns: 1fr;
+    }
 }
 
 .news-stack {
@@ -1265,7 +1343,7 @@ textarea:user-invalid {
 
 .facility-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
     gap: 1.25rem 1.35rem;
 }
 
@@ -1306,7 +1384,7 @@ textarea:user-invalid {
 
 .campus-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
     gap: 1.5rem 2.25rem;
 }
 
@@ -1726,61 +1804,119 @@ dialog:modal {
     transform: translateY(-2px);
 }
 
-@media (max-width: 1180px) {
-    .facility-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .values-strip {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .timeline-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-@media (max-width: 1040px) {
+@media (max-width: 1024px) {
     .hero-grid,
     .editorial-layout,
-    .contact-layout,
-    .admission-strip {
+    .contact-layout {
         grid-template-columns: 1fr;
     }
 
-    .campus-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .facility-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+    .masthead-inner {
+        gap: 0.65rem 1rem;
     }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 820px) {
+    .masthead-inner {
+        padding-block: 0.6rem;
+    }
+
+    .logo {
+        inline-size: 48px;
+        block-size: 48px;
+    }
+
+    .brand-lockup {
+        gap: 0.65rem;
+    }
+
     .masthead-tools {
         inline-size: 100%;
         flex-wrap: wrap;
+        gap: 0.45rem;
     }
 
     .header-search {
-        flex: 1 1 180px;
+        flex: 1 1 170px;
     }
 
     .header-search input {
         flex: 1;
-        inline-size: auto;
+        inline-size: 0;
+        min-inline-size: 90px;
+    }
+
+    .mobile-nav-bar {
+        display: flex;
+    }
+
+    .primary-nav {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding-block-end: 0.5rem;
+        border-block-start: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .primary-nav.is-open {
+        display: flex;
+    }
+
+    .primary-nav a {
+        block-size: 42px;
+        padding-inline: 0.4rem;
+    }
+
+    .primary-nav a::after {
+        inset-inline: 0;
+        block-size: 2px;
+    }
+
+    .editorial-rail {
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 560px) {
+    .brand-eyebrow,
+    .brand-rule {
+        display: none;
+    }
+
+    .brand-subtitle {
+        font-size: 0.72rem;
     }
 
     .hero-facts,
-    .vision-mission-grid,
-    .values-strip,
-    .timeline-grid,
-    .program-grid,
-    .facility-grid,
     .form-row,
     .steps-inline {
         grid-template-columns: 1fr;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .btn-link {
+        text-align: center;
+    }
+
+    .program-item {
+        grid-template-columns: 74px minmax(0, 1fr);
+        gap: 0.7rem;
+    }
+
+    .program-item img {
+        inline-size: 74px;
+        block-size: 64px;
+    }
+
+    .footer-brand {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.6rem;
     }
 
     .footer-inner {

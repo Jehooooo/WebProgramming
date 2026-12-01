@@ -339,6 +339,9 @@ if (searchForm && searchInput) {
 }
 
 const navBand = document.querySelector(".primary-nav-band");
+const menuToggle = document.getElementById("menuToggle");
+const primaryNavMenu = document.getElementById("primaryNavMenu");
+const mobileActiveLabel = document.getElementById("mobileActiveLabel");
 const primaryNavLinks = Array.from(document.querySelectorAll('.primary-nav a[href^="#"]'));
 const scrollTopFab = document.getElementById("scrollTopFab");
 const trackedTargets = primaryNavLinks
@@ -346,6 +349,38 @@ const trackedTargets = primaryNavLinks
     .filter(Boolean);
 const scrollFlowIds = ["about", "identity", "programs", "facilities", "campuses", "contact"];
 const supportsScrollTimeline = CSS.supports("animation-timeline", "scroll()");
+
+function setMobileMenuOpen(open) {
+    if (!menuToggle || !primaryNavMenu) return;
+    menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    primaryNavMenu.classList.toggle("is-open", open);
+}
+
+if (menuToggle && primaryNavMenu) {
+    menuToggle.addEventListener("click", () => {
+        const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+        setMobileMenuOpen(!isOpen);
+    });
+
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && primaryNavMenu.classList.contains("is-open")) {
+            setMobileMenuOpen(false);
+            menuToggle.focus();
+        }
+    });
+
+    document.addEventListener("click", (e) => {
+        if (primaryNavMenu.classList.contains("is-open") && navBand && !navBand.contains(e.target)) {
+            setMobileMenuOpen(false);
+        }
+    });
+
+    window.addEventListener("resize", () => {
+        if (window.innerWidth > 820 && primaryNavMenu.classList.contains("is-open")) {
+            setMobileMenuOpen(false);
+        }
+    }, { passive: true });
+}
 
 let currentScrollId = 0;
 let activeScrollRaf = 0;
@@ -434,6 +469,9 @@ function setActiveNavById(id) {
         const isActive = link.getAttribute("href") === `#${id}`;
         link.classList.toggle("is-active", isActive);
         link.setAttribute("aria-current", isActive ? "true" : "false");
+        if (isActive && mobileActiveLabel) {
+            mobileActiveLabel.textContent = link.textContent.trim();
+        }
     });
 }
 
@@ -505,6 +543,7 @@ function computeTargetY(target) {
 
 async function navigateToSection(target, hash) {
     const scrollId = ++currentScrollId;
+    setMobileMenuOpen(false);
 
     if (target.classList.contains("hidden") && searchInput) {
         searchInput.value = "";
