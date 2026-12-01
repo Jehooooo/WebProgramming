@@ -176,7 +176,7 @@ document.addEventListener("click", (e) => {
     }
     if (id === "logout") {
         currentUser = null;
-        if (portalAlert) portalAlert.textContent = "Welcome to UCC San Fernando!";
+        if (portalAlert) portalAlert.textContent = "Welcome to Abra High School!";
         if (portalLoginBtn) portalLoginBtn.textContent = "Portal Login";
         logForm.reset();
         logMsg.textContent = "";
@@ -517,4 +517,68 @@ if (scrollTopFab) {
         if (topTarget) navigateToSection(topTarget, "#about");
     });
 }
+
+const slides = document.querySelectorAll(".hero-slideshow .slide-item");
+const slideDots = document.querySelectorAll(".hero-slideshow .slide-dot");
+const slidePrev = document.getElementById("slidePrev");
+const slideNext = document.getElementById("slideNext");
+
+if (slides.length > 1) {
+    let slideIndex = 0;
+    let slideTimer;
+
+    const showSlide = (idx) => {
+        slideIndex = (idx + slides.length) % slides.length;
+        slides.forEach((s, i) => s.classList.toggle("is-active", i === slideIndex));
+        slideDots.forEach((d, i) => d.classList.toggle("is-active", i === slideIndex));
+    };
+
+    const restartTimer = () => {
+        clearInterval(slideTimer);
+        slideTimer = setInterval(() => showSlide(slideIndex + 1), 5500);
+    };
+
+    if (slidePrev) {
+        slidePrev.addEventListener("click", () => {
+            showSlide(slideIndex - 1);
+            restartTimer();
+        });
+    }
+
+    if (slideNext) {
+        slideNext.addEventListener("click", () => {
+            showSlide(slideIndex + 1);
+            restartTimer();
+        });
+    }
+
+    slideDots.forEach((dot) => {
+        dot.addEventListener("click", () => {
+            showSlide(Number(dot.dataset.slide) || 0);
+            restartTimer();
+        });
+    });
+
+    restartTimer();
+}
+
+document.querySelectorAll(".filter-bar").forEach((bar) => {
+    const group = bar.dataset.filterGroup;
+    const selector = group === "programs" ? ".program-item" : ".facility-item";
+    const items = document.querySelectorAll(selector);
+    const buttons = bar.querySelectorAll(".filter-btn");
+
+    buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const filter = btn.dataset.filter;
+            buttons.forEach((b) => b.classList.toggle("is-active", b === btn));
+            items.forEach((item) => {
+                const campuses = (item.dataset.campus || "").split(" ");
+                const show = filter === "all" || campuses.includes(filter);
+                item.classList.toggle("hidden", !show);
+            });
+        });
+    });
+});
+
 
