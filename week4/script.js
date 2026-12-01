@@ -3,7 +3,6 @@ const pageShell = document.getElementById("pageShell");
 
 if (splash && pageShell) {
     setTimeout(() => {
-        const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
         const finishReveal = () => {
             splash.classList.add("hidden");
             pageShell.classList.remove("hidden");
@@ -15,12 +14,8 @@ if (splash && pageShell) {
             }
         };
 
-        if (reduced) {
-            finishReveal();
-        } else {
-            splash.classList.add("is-leaving");
-            setTimeout(finishReveal, 420);
-        }
+        splash.classList.add("is-leaving");
+        setTimeout(finishReveal, 420);
     }, 5000);
 }
 
@@ -328,7 +323,7 @@ function runSearch(scrollToFirst) {
     }
 
     if (scrollToFirst && matches.length) {
-        matches[0].scrollIntoView({ behavior: "smooth", block: "start" });
+        navigateToSection(matches[0], matches[0].id ? `#${matches[0].id}` : "");
     }
 }
 
@@ -351,44 +346,70 @@ const trackedTargets = Array.from(primaryNavLinks)
     .filter(Boolean);
 
 let currentScrollId = 0;
+let activeScrollRaf = 0;
 
-function waitForScrollSettle(scroller = window) {
-    return new Promise((resolve) => {
-        let timeoutId;
-
-        const finish = () => {
-            clearTimeout(timeoutId);
-            scroller.removeEventListener("scrollend", finish);
-            scroller.removeEventListener("scroll", onScroll);
-            resolve();
-        };
-
-        const onScroll = () => {
-            clearTimeout(timeoutId);
-            timeoutId = setTimeout(finish, 110);
-        };
-
-        scroller.addEventListener("scrollend", finish, { once: true });
-        scroller.addEventListener("scroll", onScroll, { passive: true });
-        timeoutId = setTimeout(finish, 110);
-    });
+function cancelActiveScroll() {
+    if (activeScrollRaf) {
+        cancelAnimationFrame(activeScrollRaf);
+        activeScrollRaf = 0;
+    }
 }
 
-async function scrollIntoViewAsync(element, options) {
-    const result = element.scrollIntoView(options);
+window.addEventListener("wheel", () => {
+    if (activeScrollRaf) {
+        currentScrollId++;
+        cancelActiveScroll();
+    }
+}, { passive: true });
 
-    if (result instanceof Promise) {
-        await result;
-        const delta = Math.abs(element.getBoundingClientRect().top - 60);
-        if (options.behavior === "smooth" && delta > 24) {
-            await waitForScrollSettle(window);
-        }
-        return;
+window.addEventListener("touchstart", () => {
+    if (activeScrollRaf) {
+        currentScrollId++;
+        cancelActiveScroll();
+    }
+}, { passive: true });
+
+function animateScrollTo(targetY, scrollId) {
+    cancelActiveScroll();
+
+    const startY = window.scrollY;
+    const distance = targetY - startY;
+    if (Math.abs(distance) < 2) {
+        return Promise.resolve(true);
     }
 
-    if (options.behavior === "smooth") {
-        await waitForScrollSettle(window);
-    }
+    const duration = Math.min(820, Math.max(420, 340 + Math.abs(distance) * 0.34));
+    const startTime = performance.now();
+
+    return new Promise((resolve) => {
+        const step = (now) => {
+            if (scrollId !== currentScrollId) {
+                activeScrollRaf = 0;
+                resolve(false);
+                return;
+            }
+
+            const elapsed = now - startTime;
+            const progress = Math.min(1, elapsed / duration);
+            const eased = progress < 0.5
+                ? 4 * progress * progress * progress
+                : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+
+            window.scrollTo({
+                top: Math.round(startY + distance * eased),
+                behavior: "instant",
+            });
+
+            if (progress < 1) {
+                activeScrollRaf = requestAnimationFrame(step);
+            } else {
+                activeScrollRaf = 0;
+                resolve(true);
+            }
+        };
+
+        activeScrollRaf = requestAnimationFrame(step);
+    });
 }
 
 function setActiveNavById(id) {
@@ -411,6 +432,8 @@ function syncAriaCurrent() {
 
 function syncScrollUi() {
     const y = window.scrollY;
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    document.documentElement.style.setProperty("--scroll-progress", String(Math.min(1, Math.max(0, y / maxScroll))));
     if (navBand) navBand.classList.toggle("is-scrolled", y > 80);
     if (scrollTopFab) scrollTopFab.classList.toggle("is-visible", y > 260);
     syncAriaCurrent();
@@ -433,55 +456,45 @@ if (supportsScrollTargetGroup) {
     trackedTargets.forEach((section) => observer.observe(section));
 }
 
+function computeTargetY(target) {
+    if (target.id === "about") return 0;
+    const navHeight = navBand ? navBand.offsetHeight : 48;
+    const rawTop = target.getBoundingClientRect().top + window.scrollY - navHeight - 14;
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    return Math.min(Math.max(0, rawTop), maxScroll);
+}
+
 async function navigateToSection(target, hash) {
     const scrollId = ++currentScrollId;
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     if (target.classList.contains("hidden") && searchInput) {
         searchInput.value = "";
         clearSearch();
     }
 
-    const rectTop = target.getBoundingClientRect().top;
-    const directionClass = rectTop < 0 ? "is-arriving-up" : "is-arriving-down";
+    const startY = window.scrollY;
+    const targetY = computeTargetY(target);
+    const directionClass = targetY < startY ? "is-arriving-up" : "is-arriving-down";
 
     trackedTargets.forEach((el) => el.classList.remove("is-arriving-down", "is-arriving-up"));
-    if (!supportsScrollTargetGroup && target.id) {
-        setActiveNavById(target.id);
-    }
+    if (target.id) setActiveNavById(target.id);
 
     if (hash && window.location.hash !== hash) {
         history.pushState(null, "", hash);
     }
 
-    if (target.id === "about") {
-        const result = window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
-        if (result instanceof Promise) {
-            await result;
-            if (!reduced && window.scrollY > 20) await waitForScrollSettle(window);
-        } else if (!reduced && window.scrollY > 0) {
-            await waitForScrollSettle(window);
+    const completed = await animateScrollTo(targetY, scrollId);
+    if (!completed || scrollId !== currentScrollId) return;
+
+    void target.offsetWidth;
+    target.classList.add(directionClass);
+    setTimeout(() => {
+        if (scrollId === currentScrollId) {
+            target.classList.remove(directionClass);
         }
-    } else {
-        await scrollIntoViewAsync(target, {
-            behavior: reduced ? "auto" : "smooth",
-            block: "start",
-        });
-    }
+    }, 980);
 
-    if (scrollId !== currentScrollId) return;
-
-    if (!reduced) {
-        void target.offsetWidth;
-        target.classList.add(directionClass);
-        setTimeout(() => {
-            if (scrollId === currentScrollId) {
-                target.classList.remove(directionClass);
-            }
-        }, 950);
-    }
-
-    syncAriaCurrent();
+    syncScrollUi();
     target.focus({ preventScroll: true });
 }
 

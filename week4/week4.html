@@ -484,11 +484,12 @@
         <section id="register" class="modal-screen">
             <form id="regForm" class="myapp-card">
                 <h2>Create account</h2>
-                <input name="name" placeholder="Name" aria-label="Name" required>
-                <input name="email" type="email" placeholder="Email" aria-label="Email" required>
-                <input name="password" type="password" placeholder="Password" aria-label="Password" required>
-                <input name="confirm" type="password" placeholder="Confirm password" aria-label="Confirm password"
-                    required>
+                <input name="name" autocomplete="name" placeholder="Name" aria-label="Name" required>
+                <input name="email" type="email" autocomplete="email" placeholder="Email" aria-label="Email" required>
+                <input name="password" type="password" autocomplete="new-password" placeholder="Password"
+                    aria-label="Password" required>
+                <input name="confirm" type="password" autocomplete="new-password" placeholder="Confirm password"
+                    aria-label="Confirm password" required>
                 <button type="submit" class="myapp-btn">Register</button>
                 <p id="regMsg" class="myapp-message"></p>
                 <a href="#" id="toLogin" class="myapp-switch-link">I have an account</a>
@@ -498,8 +499,9 @@
         <section id="login" class="modal-screen hidden">
             <form id="logForm" class="myapp-card">
                 <h2>Log in</h2>
-                <input name="email" type="email" placeholder="Email" aria-label="Email" required>
-                <input name="password" type="password" placeholder="Password" aria-label="Password" required>
+                <input name="email" type="email" autocomplete="email" placeholder="Email" aria-label="Email" required>
+                <input name="password" type="password" autocomplete="current-password" placeholder="Password"
+                    aria-label="Password" required>
                 <button type="submit" class="myapp-btn">Log in</button>
                 <p id="logMsg" class="myapp-message"></p>
                 <a href="#" id="toRegister" class="myapp-switch-link">Create an account</a>
