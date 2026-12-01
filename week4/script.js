@@ -278,7 +278,7 @@ if (contactForm) {
 const searchForm = document.getElementById("siteSearchForm");
 const searchInput = document.getElementById("siteSearch");
 const searchStatus = document.getElementById("searchStatus");
-const searchableCards = document.querySelectorAll(".hero-card, .list-card");
+const searchableCards = document.querySelectorAll(".content-block");
 
 function clearSearch() {
     searchableCards.forEach((card) => {
