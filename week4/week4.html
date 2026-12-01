@@ -53,17 +53,27 @@
                 </div>
             </header>
 
-            <nav class="header-nav" aria-label="Primary Links">
-                <a href="../index.html">All Submissions</a>
-                <a href="#about">About Us</a>
-                <a href="#schools">Academic Schools</a>
-                <a href="#values">Core Values (F.I.R.E.S.)</a>
-                <a href="../notices.html">Read Notices</a>
-                <a href="#contact">Contact Us</a>
-                <a href="#social">Social Media</a>
-                <a href="https://ucc.edu.ph/" target="_blank" rel="noopener noreferrer">Official UCC Website</a>
-            </nav>
+            <div class="header-bar">
+                <nav class="header-nav" aria-label="Primary Links">
+                    <a href="../index.html">All Submissions</a>
+                    <a href="#about">About Us</a>
+                    <a href="#schools">Academic Schools</a>
+                    <a href="#values">Core Values (F.I.R.E.S.)</a>
+                    <a href="../notices.html">Read Notices</a>
+                    <a href="#contact">Contact Us</a>
+                    <a href="#social">Social Media</a>
+                    <a href="https://ucc.edu.ph/" target="_blank" rel="noopener noreferrer">Official UCC Website</a>
+                </nav>
+
+                <form id="siteSearchForm" class="header-search" role="search">
+                    <input id="siteSearch" type="search" placeholder="Search UCC portal..." aria-label="Search UCC portal"
+                        enterkeyhint="search">
+                    <button type="submit">Search</button>
+                </form>
+            </div>
         </div>
+
+        <div id="searchStatus" class="search-status" role="status" aria-live="polite"></div>
 
         <div class="main-layout">
             <main class="center-content">

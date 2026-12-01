@@ -217,3 +217,70 @@ if (contactForm) {
         this.reset();
     });
 }
+
+const searchForm = document.getElementById("siteSearchForm");
+const searchInput = document.getElementById("siteSearch");
+const searchStatus = document.getElementById("searchStatus");
+const searchableCards = document.querySelectorAll(".hero-card, .list-card");
+
+function clearSearch() {
+    searchableCards.forEach((card) => {
+        card.classList.remove("hidden", "search-match");
+    });
+    if (searchStatus) {
+        searchStatus.classList.remove("is-visible");
+        searchStatus.textContent = "";
+    }
+}
+
+function runSearch(scrollToFirst) {
+    const query = searchInput.value.trim().toLowerCase();
+    if (!query) {
+        clearSearch();
+        return;
+    }
+
+    let matches = [];
+    searchableCards.forEach((card) => {
+        const matched = card.textContent.toLowerCase().includes(query);
+        card.classList.toggle("hidden", !matched);
+        card.classList.toggle("search-match", matched);
+        if (matched) matches.push(card);
+    });
+
+    if (searchStatus) {
+        searchStatus.textContent = "";
+        const label = document.createElement("span");
+        label.textContent = matches.length
+            ? `Found ${matches.length} section${matches.length === 1 ? "" : "s"} matching "${searchInput.value.trim()}".`
+            : `No matching sections found for "${searchInput.value.trim()}".`;
+
+        const clearBtn = document.createElement("button");
+        clearBtn.type = "button";
+        clearBtn.className = "search-clear-btn";
+        clearBtn.textContent = "Clear";
+        clearBtn.addEventListener("click", () => {
+            searchInput.value = "";
+            clearSearch();
+            searchInput.focus();
+        });
+
+        searchStatus.append(label, clearBtn);
+        searchStatus.classList.add("is-visible");
+    }
+
+    if (scrollToFirst && matches.length) {
+        matches[0].scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+}
+
+if (searchForm && searchInput) {
+    searchForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        runSearch(true);
+    });
+
+    searchInput.addEventListener("input", () => {
+        runSearch(false);
+    });
+}
