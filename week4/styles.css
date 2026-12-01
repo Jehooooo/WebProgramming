@@ -72,9 +72,8 @@ body {
 
 .splash-emblem {
     position: relative;
-    padding: 6px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--gold-500), var(--brand-green-dark));
+    display: grid;
+    place-items: center;
 }
 
 .splash-emblem::after {
@@ -109,11 +108,10 @@ body {
 
 .splash-logo {
     display: block;
-    inline-size: 108px;
-    block-size: 108px;
-    object-fit: cover;
-    background-color: #ffffff;
-    border-radius: 50%;
+    inline-size: 116px;
+    block-size: 116px;
+    object-fit: contain;
+    background: transparent;
 }
 
 .splash-title {
@@ -272,12 +270,11 @@ body {
 
 .logo {
     display: block;
-    inline-size: 62px;
-    block-size: 62px;
-    object-fit: cover;
+    inline-size: 68px;
+    block-size: 68px;
+    object-fit: contain;
     flex-shrink: 0;
-    border-radius: 50%;
-    background-color: #ffffff;
+    background: transparent;
 }
 
 .brand-copy {
@@ -1492,13 +1489,11 @@ textarea:user-invalid {
 
 .footer-brand img {
     display: block;
-    inline-size: 52px;
-    block-size: 52px;
+    inline-size: 58px;
+    block-size: 58px;
     object-fit: contain;
     flex-shrink: 0;
-    background-color: #ffffff;
-    border-radius: 50%;
-    padding: 2px;
+    background: transparent;
 }
 
 .footer-name {
