@@ -908,8 +908,17 @@
         <button type="button" id="scrollTopFab" class="scroll-top-fab" aria-label="Scroll back to top">&uarr;</button>
     </div>
 
-    <dialog id="myAppDialog" class="myapp-dialog" closedby="any" aria-label="Account Sign Up and Login">
-        <button type="button" id="closeMyApp" class="dialog-close" aria-label="Close popup">&times;</button>
+    <dialog id="myAppDialog" class="myapp-dialog" closedby="any" aria-labelledby="dialogTitle">
+        <div class="dialog-header">
+            <div class="dialog-brand">
+                <img src="ahs-logo.png" alt="Abra High School Seal" width="32" height="32">
+                <div>
+                    <p id="dialogTitle" class="dialog-title">Abra High School Portal</p>
+                    <span class="dialog-sub">Student &amp; Faculty Account</span>
+                </div>
+            </div>
+            <button type="button" id="closeMyApp" class="dialog-close" aria-label="Exit portal dialog">Exit &times;</button>
+        </div>
 
         <section id="register" class="modal-screen">
             <form id="regForm" class="myapp-card">
