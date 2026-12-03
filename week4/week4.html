@@ -15,7 +15,7 @@
     </script>
     <title>Abra High School - Home of the Champions</title>
     <link rel="icon" href="ahs-logo.png">
-    <link rel="stylesheet" href="styles.css?v=2">
+    <link rel="stylesheet" href="styles.css?v=3">
     <script src="script.js?v=2" defer></script>
 </head>
 
@@ -44,20 +44,30 @@
 
                 <div class="masthead-tools">
                     <form id="siteSearchForm" class="header-search" role="search">
+                        <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true">
+                            <circle cx="11" cy="11" r="7"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
                         <input id="siteSearch" type="search" placeholder="Search AHS portal..."
                             aria-label="Search Abra High School portal" enterkeyhint="search">
                         <button type="submit">Go</button>
                     </form>
 
-                    <button type="button" id="themeToggle" class="theme-switch" aria-label="Switch color theme">
-                        <span class="switch-track" aria-hidden="true">
-                            <span class="switch-thumb"></span>
-                        </span>
-                        <span class="state-dark">Dark</span>
-                        <span class="state-light">Light</span>
-                    </button>
+                    <span class="tools-divider" aria-hidden="true"></span>
 
-                    <button type="button" id="portalLoginBtn" class="nav-signin" data-open-myapp>Portal Login</button>
+                    <div class="tools-actions">
+                        <button type="button" id="themeToggle" class="theme-switch" aria-label="Switch color theme">
+                            <span class="switch-track" aria-hidden="true">
+                                <span class="switch-thumb"></span>
+                            </span>
+                            <span class="state-dark">Dark</span>
+                            <span class="state-light">Light</span>
+                        </button>
+
+                        <button type="button" id="portalLoginBtn" class="nav-signin" data-open-myapp>Portal Login</button>
+                    </div>
                 </div>
             </div>
         </header>
