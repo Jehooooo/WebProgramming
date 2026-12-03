@@ -353,7 +353,7 @@ body {
 .header-search:focus-within {
     border-color: var(--emerald-700);
     background-color: var(--input-bg);
-    box-shadow: 0 0 0 3px var(--emerald-soft);
+    box-shadow: 0 0 0 3px light-dark(rgba(20, 89, 64, 0.16), rgba(52, 211, 153, 0.25));
 }
 
 .search-icon {
@@ -371,6 +371,11 @@ body {
     font: inherit;
     font-size: 0.84rem;
     line-height: 1;
+    outline: none;
+}
+
+.header-search input:focus,
+.header-search input:focus-visible {
     outline: none;
 }
 
