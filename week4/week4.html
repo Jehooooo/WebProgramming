@@ -15,8 +15,8 @@
     </script>
     <title>Abra High School - Home of the Champions</title>
     <link rel="icon" href="ahs-logo.png">
-    <link rel="stylesheet" href="styles.css?v=5">
-    <script src="script.js?v=2" defer></script>
+    <link rel="stylesheet" href="styles.css?v=6">
+    <script src="script.js?v=3" defer></script>
 </head>
 
 <body>
@@ -85,10 +85,39 @@
 
                 <div id="primaryNavMenu" class="primary-nav">
                     <a href="#about">Home</a>
-                    <a href="#identity">About</a>
+                    <div class="nav-dropdown">
+                        <button type="button" id="aboutMenuBtn" class="nav-dropdown-trigger"
+                            popovertarget="aboutMenu">
+                            <span>About</span>
+                            <svg class="nav-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2.6" stroke-linecap="round"
+                                stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </button>
+                        <div id="aboutMenu" popover="auto" class="nav-dropdown-menu" role="group"
+                            aria-label="About Abra High School">
+                            <button type="button" class="dropdown-item" data-open-about="vision-mission">
+                                <strong>Vision &amp; Mission</strong>
+                                <span>DepEd Vision &amp; DepEd Mission</span>
+                            </button>
+                            <button type="button" class="dropdown-item" data-open-about="core-values">
+                                <strong>Core Values</strong>
+                                <span>Excellence, Integrity, Community &amp; Innovation</span>
+                            </button>
+                            <button type="button" class="dropdown-item" data-open-about="heritage">
+                                <strong>Through the Ages</strong>
+                                <span>School history (1901&ndash;Present)</span>
+                            </button>
+                            <button type="button" class="dropdown-item" data-open-about="admission">
+                                <strong>Enrollment &amp; Admission Guide</strong>
+                                <span>Schedule, requirements &amp; 4 steps</span>
+                            </button>
+                        </div>
+                    </div>
+                    <a href="#news">News</a>
                     <a href="#programs">Programs</a>
                     <a href="#facilities">Facilities</a>
-                    <a href="#news">News</a>
                     <a href="#campuses">Campuses</a>
                     <a href="#contact">Contact</a>
                 </div>
@@ -183,309 +212,16 @@
 
             <div class="portal-body">
                 <div class="band-inner">
-                    <div class="editorial-layout">
-                        <div class="editorial-main">
-                            <section class="editorial-section content-block" id="identity" tabindex="-1"
-                                aria-labelledby="identity-heading">
-                                <div class="heading-bar">
-                                    <span class="section-eyebrow">About Abra High School</span>
-                                    <h2 id="identity-heading">Vision, Mission, Values &amp; Heritage</h2>
-                                </div>
-
-                                <div class="vision-mission-grid">
-                                    <div>
-                                        <h3 class="mini-title">DepEd Vision</h3>
-                                        <p class="body-copy">
-                                            We dream of Filipinos who passionately love their country and whose
-                                            competencies and values enable them to realize their full potential and
-                                            contribute meaningfully to building the nation. As a learner-centered public
-                                            institution, the Department of Education continuously improves itself to
-                                            better serve its stakeholders.
-                                        </p>
-                                    </div>
-                                    <div>
-                                        <h3 class="mini-title">DepEd Mission</h3>
-                                        <p class="body-copy">
-                                            To protect and promote the right of every Filipino to quality, equitable,
-                                            culture-based, and complete basic education where students learn in a
-                                            child-friendly, gender-sensitive, safe, and motivating environment, nurtured
-                                            by teachers, administrators, families, and community stakeholders.
-                                        </p>
-                                    </div>
-                                </div>
-
-                                <ul class="values-strip" aria-label="Core Values">
-                                    <li>
-                                        <span class="val-num" aria-hidden="true">01</span>
-                                        <div>
-                                            <strong>Excellence</strong>
-                                            <span>Striving for the highest standards in all we do</span>
-                                        </div>
-                                    </li>
-                                    <li>
-                                        <span class="val-num" aria-hidden="true">02</span>
-                                        <div>
-                                            <strong>Integrity</strong>
-                                            <span>Acting with honesty and strong moral principles</span>
-                                        </div>
-                                    </li>
-                                    <li>
-                                        <span class="val-num" aria-hidden="true">03</span>
-                                        <div>
-                                            <strong>Community</strong>
-                                            <span>Building strong relationships and collaboration</span>
-                                        </div>
-                                    </li>
-                                    <li>
-                                        <span class="val-num" aria-hidden="true">04</span>
-                                        <div>
-                                            <strong>Innovation</strong>
-                                            <span>Embracing new ideas and creative solutions</span>
-                                        </div>
-                                    </li>
-                                </ul>
-
-                                <h3 class="sub-heading">Through the Ages (1901&ndash;Present)</h3>
-                                <ol class="timeline-grid">
-                                    <li>
-                                        <span class="year-tag">1901&ndash;1923</span>
-                                        <strong>Early Foundations</strong>
-                                        <span>Roots began with the arrival of the Thomasites in 1901, leading to the
-                                            official inauguration of Abra High School in 1923.</span>
-                                    </li>
-                                    <li>
-                                        <span class="year-tag">1979&ndash;1985</span>
-                                        <strong>Re-Establishment</strong>
-                                        <span>Re-established through Batas Pambansa Blg. 302 and reopened in School Year
-                                            1984&ndash;1985.</span>
-                                    </li>
-                                    <li>
-                                        <span class="year-tag">1989&ndash;1995</span>
-                                        <strong>Special Science Pioneer</strong>
-                                        <span>Enrollment surged under Free Secondary Education; AHS became one of the
-                                            first schools nationwide to offer the Special Science Curriculum.</span>
-                                    </li>
-                                    <li>
-                                        <span class="year-tag">1998&ndash;2010</span>
-                                        <strong>Infrastructure Growth</strong>
-                                        <span>Major buildings constructed, including the JICA Building, Main Campus
-                                            Gymnasium, and school annexes.</span>
-                                    </li>
-                                    <li>
-                                        <span class="year-tag">2011&ndash;2016</span>
-                                        <strong>Home of the Champions</strong>
-                                        <span>Earned regional and national recognitions across academics and athletics,
-                                            and established the Calot Extension.</span>
-                                    </li>
-                                    <li>
-                                        <span class="year-tag">2022&ndash;Present</span>
-                                        <strong>A New Chapter</strong>
-                                        <span>Under Principal III Dr. Jasmine P. Bringas, EdD, AHS continues to set
-                                            standards of excellence across 3 campuses.</span>
-                                    </li>
-                                </ol>
-
-                                <div class="admission-strip">
-                                    <div>
-                                        <h3 class="mini-title">Enrollment &amp; Admission Guide</h3>
-                                        <p class="body-copy">
-                                            <strong>Regular:</strong> March 1&ndash;May 31 &bull;
-                                            <strong>Late:</strong> June 1&ndash;July 15 &bull;
-                                            <strong>Classes Open:</strong> First week of June.
-                                        </p>
-                                        <p class="body-copy">
-                                            <strong>Requirements:</strong> Application Form, PSA Birth Certificate,
-                                            Report Card / TOR, Certificate of Good Moral Character, and 2&times;2 ID
-                                            photos (4 copies).
-                                        </p>
-                                    </div>
-                                    <ol class="steps-inline">
-                                        <li><span>1</span>Submit Requirements</li>
-                                        <li><span>2</span>SSC Assessment Test</li>
-                                        <li><span>3</span>Interview &amp; Evaluation</li>
-                                        <li><span>4</span>Complete Enrollment</li>
-                                    </ol>
-                                </div>
-                            </section>
-
-                            <hr class="section-rule">
-
-                            <section class="editorial-section content-block" id="programs" tabindex="-1"
-                                aria-labelledby="programs-heading">
-                                <div class="section-bar-row">
-                                    <div class="heading-bar">
-                                        <span class="section-eyebrow">Academics &amp; Technical-Vocational Tracks</span>
-                                        <h2 id="programs-heading">Programs Offered Across Campuses</h2>
-                                    </div>
-
-                                    <div class="filter-bar" data-filter-group="programs" role="group"
-                                        aria-label="Filter programs by campus">
-                                        <button type="button" class="filter-btn is-active" data-filter="all">All
-                                            (12)</button>
-                                        <button type="button" class="filter-btn" data-filter="main">Main</button>
-                                        <button type="button" class="filter-btn" data-filter="calot">Calot</button>
-                                        <button type="button" class="filter-btn"
-                                            data-filter="sinalang">Sinalang</button>
-                                    </div>
-                                </div>
-
-                                <div class="program-grid">
-                                    <article class="program-item" data-campus="all main calot sinalang">
-                                        <img src="https://abrahighschool.com/assets/uploads/programs/program_1768833037_696e400d2b6bb.jpg"
-                                            alt="Regular Class Grades 7 to 10" width="576" height="312" loading="lazy">
-                                        <div class="program-copy">
-                                            <span class="campus-tag">All Campuses &bull; Grades 7&ndash;10</span>
-                                            <h3>Regular Junior High School</h3>
-                                            <p>Core DepEd secondary curriculum building strong foundations across
-                                                Mathematics, Science, Languages, Social Studies, and MAPEH.</p>
-                                        </div>
-                                    </article>
-
-                                    <article class="program-item" data-campus="main">
-                                        <img src="https://abrahighschool.com/assets/uploads/programs/program_1768832956_696e3fbcaa1a3.jpg"
-                                            alt="Special Science Class SSC" width="554" height="554" loading="lazy">
-                                        <div class="program-copy">
-                                            <span class="campus-tag">Main Campus &bull; Honors Track</span>
-                                            <h3>Special Science Class (SSC)</h3>
-                                            <p>Advanced Science, Technology, and Math curriculum featuring
-                                                Biotechnology, Research, and advanced Physics &amp; Chemistry with
-                                                dedicated lab work.</p>
-                                        </div>
-                                    </article>
-
-                                    <article class="program-item" data-campus="main">
-                                        <img src="https://abrahighschool.com/assets/uploads/programs/program_1768831448_696e39d8a69ac.png"
-                                            alt="General Academic Strand GAS" width="192" height="192" loading="lazy">
-                                        <div class="program-copy">
-                                            <span class="campus-tag">Main Campus &bull; Senior High</span>
-                                            <h3>General Academic Strand (GAS)</h3>
-                                            <p>Flexible interdisciplinary track blending Humanities, Social Sciences,
-                                                Organization &amp; Management, and Applied Economics for broad college
-                                                readiness.</p>
-                                        </div>
-                                    </article>
-
-                                    <article class="program-item" data-campus="main">
-                                        <img src="https://abrahighschool.com/assets/uploads/programs/program_1768832598_696e3e56e6345.png"
-                                            alt="Humanities and Social Sciences HUMSS" width="192" height="184"
-                                            loading="lazy">
-                                        <div class="program-copy">
-                                            <span class="campus-tag">Main Campus &bull; Senior High</span>
-                                            <h3>Humanities &amp; Social Sciences (HUMSS)</h3>
-                                            <p>Prepares learners for Law, Education, Communication, Psychology, and
-                                                Public Service through Sociology, Politics, Literature, and writing.</p>
-                                        </div>
-                                    </article>
-
-                                    <article class="program-item" data-campus="main">
-                                        <img src="https://abrahighschool.com/assets/uploads/programs/program_1768832032_696e3c2026507.jpg"
-                                            alt="Shielded Metal Arc Welding SMAW" width="239" height="200"
-                                            loading="lazy">
-                                        <div class="program-copy">
-                                            <span class="campus-tag">Main Campus &bull; TVL Industrial</span>
-                                            <h3>SMAW (Shielded Metal Arc Welding)</h3>
-                                            <p>Hands-on welding training for fabrication, construction, and
-                                                manufacturing, covering flux-coated electrodes, blueprint reading, and
-                                                shop safety.</p>
-                                        </div>
-                                    </article>
-
-                                    <article class="program-item" data-campus="main">
-                                        <img src="https://abrahighschool.com/assets/uploads/programs/program_1768832680_696e3ea87132c.jpg"
-                                            alt="Food and Beverage Services" width="240" height="199" loading="lazy">
-                                        <div class="program-copy">
-                                            <span class="campus-tag">Main Campus &bull; TVL Hospitality</span>
-                                            <h3>Food &amp; Beverage Services</h3>
-                                            <p>Practical hospitality skills in food preparation, table setting, coffee
-                                                &amp; beverage crafting, guest service standards, and kitchen
-                                                sanitation.</p>
-                                        </div>
-                                    </article>
-
-                                    <article class="program-item" data-campus="main">
-                                        <img src="https://abrahighschool.com/assets/uploads/programs/program_1768831933_696e3bbd965fc.jpg"
-                                            alt="Beauty Care" width="192" height="128" loading="lazy">
-                                        <div class="program-copy">
-                                            <span class="campus-tag">Main Campus &bull; TVL Wellness</span>
-                                            <h3>Beauty Care</h3>
-                                            <p>Applied cosmetology and personal wellness covering nail care, hand &amp;
-                                                foot spa treatments, facials, body scrubs, and basic hairdressing.</p>
-                                        </div>
-                                    </article>
-
-                                    <article class="program-item" data-campus="all main calot sinalang">
-                                        <img src="https://abrahighschool.com/assets/uploads/programs/program_1768829003_696e304b5b63d.jpg"
-                                            alt="TLE Home Economics Cookery" width="1024" height="1024" loading="lazy">
-                                        <div class="program-copy">
-                                            <span class="campus-tag">All Campuses &bull; TLE Home Economics</span>
-                                            <h3>TLE: Cookery</h3>
-                                            <p>Culinary fundamentals, meal planning, food safety, and practical kitchen
-                                                production skills for entrepreneurial and hospitality pathways.</p>
-                                        </div>
-                                    </article>
-
-                                    <article class="program-item" data-campus="calot">
-                                        <img src="https://abrahighschool.com/assets/uploads/programs/program_1768829056_696e3080349db.jpg"
-                                            alt="TLE Industrial Arts Calot Extension" width="1024" height="1024"
-                                            loading="lazy">
-                                        <div class="program-copy">
-                                            <span class="campus-tag">Calot Extension &bull; TLE Trades</span>
-                                            <h3>TLE: Industrial Arts</h3>
-                                            <p>Workshop skills in carpentry, technical drafting, metalcraft, and general
-                                                maintenance designed for technical-vocational career readiness.</p>
-                                        </div>
-                                    </article>
-
-                                    <article class="program-item" data-campus="calot">
-                                        <img src="https://abrahighschool.com/assets/uploads/programs/program_1768829152_696e30e0a6f50.jpg"
-                                            alt="TLE Electrical Installation and Maintenance" width="1024" height="1024"
-                                            loading="lazy">
-                                        <div class="program-copy">
-                                            <span class="campus-tag">Calot Extension &bull; TLE Electrical</span>
-                                            <h3>TLE: Electrical Installation &amp; Maintenance</h3>
-                                            <p>Practical residential and building wiring, circuit diagnostics,
-                                                electrical safety codes, and equipment maintenance training.</p>
-                                        </div>
-                                    </article>
-
-                                    <article class="program-item" data-campus="sinalang">
-                                        <img src="https://abrahighschool.com/assets/uploads/programs/program_1768833230_696e40ce435c1.jpg"
-                                            alt="TLE Crop Production Agri-Fishery Arts" width="192" height="96"
-                                            loading="lazy">
-                                        <div class="program-copy">
-                                            <span class="campus-tag">Sinalang Extension &bull; Agri-Fishery Arts</span>
-                                            <h3>TLE: Crop Production (AFA)</h3>
-                                            <p>Modern sustainable farming under the Agri-Fishery Arts strand, covering
-                                                soil preparation, nursery management, crop care, and agribusiness
-                                                basics.</p>
-                                        </div>
-                                    </article>
-
-                                    <article class="program-item" data-campus="sinalang">
-                                        <img src="https://abrahighschool.com/assets/uploads/programs/program_1768833339_696e413b0e30c.jpg"
-                                            alt="TLE Nail Care Sinalang Extension" width="192" height="128"
-                                            loading="lazy">
-                                        <div class="program-copy">
-                                            <span class="campus-tag">Sinalang Extension &bull; TLE Wellness</span>
-                                            <h3>TLE: Nail Care</h3>
-                                            <p>Professional manicure, pedicure, hand &amp; foot spa techniques, nail
-                                                anatomy, sanitation standards, and nail art tailored to salon industry
-                                                practice.</p>
-                                        </div>
-                                    </article>
-                                </div>
-                            </section>
-                        </div>
-
-                        <aside class="editorial-rail content-block" id="news" tabindex="-1"
-                            aria-labelledby="news-heading">
+                    <section class="updates-layout content-block" id="news" tabindex="-1"
+                        aria-labelledby="news-heading">
+                        <div class="updates-news">
                             <div class="heading-bar">
                                 <span class="section-eyebrow">Campus Updates</span>
                                 <h2 id="news-heading">Latest News</h2>
                             </div>
 
-                            <div class="news-stack">
-                                <article class="news-item">
+                            <div class="news-grid">
+                                <article class="news-card">
                                     <img src="https://abrahighschool.com/assets/uploads/news/news_1768802356_696dc83462b6f.jpg"
                                         alt="AHS Scoreboard Update Taekwondo Chess and Baseball" width="1080"
                                         height="1080" loading="lazy">
@@ -496,32 +232,29 @@
                                             Herald</em>.</p>
                                 </article>
 
-                                <article class="news-item">
+                                <article class="news-card">
                                     <img src="https://abrahighschool.com/assets/uploads/news/news_1768802406_696dc86679bea.jpg"
                                         alt="Abra High students shine in Dance Palooza 2026" width="2048" height="1365"
                                         loading="lazy">
                                     <span class="news-meta">Jan 17, 2026 &bull; Main Campus</span>
                                     <h3>Abra High Students Shine in Dance Palooza 2026</h3>
                                     <p>Grade 9 Festival Dance winners: 9 Godwit (1st), 9 Stork (2nd), 9 Rutherford
-                                        (3rd).
-                                        Grade 10 Hip Hop winners: 10 Oriole (1st), 10 Newton (2nd), 10 Einstein (3rd),
-                                        led
-                                        by MAPEH OIC Amilcare Panelo.</p>
+                                        (3rd). Grade 10 Hip Hop winners: 10 Oriole (1st), 10 Newton (2nd), 10 Einstein
+                                        (3rd), led by MAPEH OIC Amilcare Panelo.</p>
                                 </article>
 
-                                <article class="news-item">
+                                <article class="news-card news-card-wide">
                                     <span class="news-meta">Jan 19, 2026 &bull; Calot Extension</span>
                                     <h3>Calot Extension Congratulates Newly Promoted Teachers</h3>
                                     <p>Four faculty members took their Expanded Career Progression oath administered by
                                         DepEd CAR Regional Director Dr. Estela P. Leon-Cari&ntilde;o: Leo Mark D.
-                                        Vasquez
-                                        (T-VI), Robert B. Be&ntilde;as (T-V), Jelly P. Galinte (T-III), and Rebelin B.
-                                        Sambo (T-III).</p>
+                                        Vasquez (T-VI), Robert B. Be&ntilde;as (T-V), Jelly P. Galinte (T-III), and
+                                        Rebelin B. Sambo (T-III).</p>
                                 </article>
                             </div>
+                        </div>
 
-                            <hr class="rail-rule">
-
+                        <aside class="editorial-rail" aria-labelledby="bulletin-heading">
                             <div class="heading-bar">
                                 <span class="section-eyebrow">Announcements &amp; Bulletin</span>
                                 <h2 id="bulletin-heading">School Advisories</h2>
@@ -535,15 +268,12 @@
                                         alt="Attention Incoming Grade 7 Learners enrollment requirements" width="1920"
                                         height="1080" loading="lazy">
                                     <p><strong>Nov 26, 2025 (Main Campus):</strong> Attention, incoming Grade 7
-                                        learners!
-                                        Prepare your PSA birth certificate, report card, good moral certificate, and
-                                        2&times;2
-                                        photos for early enrollment.</p>
+                                        learners! Prepare your PSA birth certificate, report card, good moral
+                                        certificate, and 2&times;2 photos for early enrollment.</p>
                                 </div>
                                 <p><strong>Jan 16, 2026 (All Branches &bull; Past Event):</strong> Welcome to the new
                                     semester, celebrating learning, character, and student leadership across all three
-                                    AHS
-                                    campuses.</p>
+                                    AHS campuses.</p>
                             </div>
 
                             <hr class="rail-rule">
@@ -582,7 +312,163 @@
                                 <button class="btn" type="submit">Publish Notice</button>
                             </form>
                         </aside>
-                    </div>
+                    </section>
+
+                    <hr class="section-rule major-rule">
+
+                    <section class="editorial-section content-block" id="programs" tabindex="-1"
+                        aria-labelledby="programs-heading">
+                        <div class="section-bar-row">
+                            <div class="heading-bar">
+                                <span class="section-eyebrow">Academics &amp; Technical-Vocational Tracks</span>
+                                <h2 id="programs-heading">Programs Offered Across Campuses</h2>
+                            </div>
+
+                            <div class="filter-bar" data-filter-group="programs" role="group"
+                                aria-label="Filter programs by campus">
+                                <button type="button" class="filter-btn is-active" data-filter="all">All (12)</button>
+                                <button type="button" class="filter-btn" data-filter="main">Main</button>
+                                <button type="button" class="filter-btn" data-filter="calot">Calot</button>
+                                <button type="button" class="filter-btn" data-filter="sinalang">Sinalang</button>
+                            </div>
+                        </div>
+
+                        <div class="program-grid">
+                            <article class="program-item" data-campus="all main calot sinalang">
+                                <img src="https://abrahighschool.com/assets/uploads/programs/program_1768833037_696e400d2b6bb.jpg"
+                                    alt="Regular Class Grades 7 to 10" width="576" height="312" loading="lazy">
+                                <div class="program-copy">
+                                    <span class="campus-tag">All Campuses &bull; Grades 7&ndash;10</span>
+                                    <h3>Regular Junior High School</h3>
+                                    <p>Core DepEd secondary curriculum building strong foundations across Mathematics,
+                                        Science, Languages, Social Studies, and MAPEH.</p>
+                                </div>
+                            </article>
+
+                            <article class="program-item" data-campus="main">
+                                <img src="https://abrahighschool.com/assets/uploads/programs/program_1768832956_696e3fbcaa1a3.jpg"
+                                    alt="Special Science Class SSC" width="554" height="554" loading="lazy">
+                                <div class="program-copy">
+                                    <span class="campus-tag">Main Campus &bull; Honors Track</span>
+                                    <h3>Special Science Class (SSC)</h3>
+                                    <p>Advanced Science, Technology, and Math curriculum featuring Biotechnology,
+                                        Research, and advanced Physics &amp; Chemistry with dedicated lab work.</p>
+                                </div>
+                            </article>
+
+                            <article class="program-item" data-campus="main">
+                                <img src="https://abrahighschool.com/assets/uploads/programs/program_1768831448_696e39d8a69ac.png"
+                                    alt="General Academic Strand GAS" width="192" height="192" loading="lazy">
+                                <div class="program-copy">
+                                    <span class="campus-tag">Main Campus &bull; Senior High</span>
+                                    <h3>General Academic Strand (GAS)</h3>
+                                    <p>Flexible interdisciplinary track blending Humanities, Social Sciences,
+                                        Organization &amp; Management, and Applied Economics for broad college
+                                        readiness.</p>
+                                </div>
+                            </article>
+
+                            <article class="program-item" data-campus="main">
+                                <img src="https://abrahighschool.com/assets/uploads/programs/program_1768832598_696e3e56e6345.png"
+                                    alt="Humanities and Social Sciences HUMSS" width="192" height="184" loading="lazy">
+                                <div class="program-copy">
+                                    <span class="campus-tag">Main Campus &bull; Senior High</span>
+                                    <h3>Humanities &amp; Social Sciences (HUMSS)</h3>
+                                    <p>Prepares learners for Law, Education, Communication, Psychology, and Public
+                                        Service through Sociology, Politics, Literature, and writing.</p>
+                                </div>
+                            </article>
+
+                            <article class="program-item" data-campus="main">
+                                <img src="https://abrahighschool.com/assets/uploads/programs/program_1768832032_696e3c2026507.jpg"
+                                    alt="Shielded Metal Arc Welding SMAW" width="239" height="200" loading="lazy">
+                                <div class="program-copy">
+                                    <span class="campus-tag">Main Campus &bull; TVL Industrial</span>
+                                    <h3>SMAW (Shielded Metal Arc Welding)</h3>
+                                    <p>Hands-on welding training for fabrication, construction, and manufacturing,
+                                        covering flux-coated electrodes, blueprint reading, and shop safety.</p>
+                                </div>
+                            </article>
+
+                            <article class="program-item" data-campus="main">
+                                <img src="https://abrahighschool.com/assets/uploads/programs/program_1768832680_696e3ea87132c.jpg"
+                                    alt="Food and Beverage Services" width="240" height="199" loading="lazy">
+                                <div class="program-copy">
+                                    <span class="campus-tag">Main Campus &bull; TVL Hospitality</span>
+                                    <h3>Food &amp; Beverage Services</h3>
+                                    <p>Practical hospitality skills in food preparation, table setting, coffee &amp;
+                                        beverage crafting, guest service standards, and kitchen sanitation.</p>
+                                </div>
+                            </article>
+
+                            <article class="program-item" data-campus="main">
+                                <img src="https://abrahighschool.com/assets/uploads/programs/program_1768831933_696e3bbd965fc.jpg"
+                                    alt="Beauty Care" width="192" height="128" loading="lazy">
+                                <div class="program-copy">
+                                    <span class="campus-tag">Main Campus &bull; TVL Wellness</span>
+                                    <h3>Beauty Care</h3>
+                                    <p>Applied cosmetology and personal wellness covering nail care, hand &amp; foot
+                                        spa treatments, facials, body scrubs, and basic hairdressing.</p>
+                                </div>
+                            </article>
+
+                            <article class="program-item" data-campus="all main calot sinalang">
+                                <img src="https://abrahighschool.com/assets/uploads/programs/program_1768829003_696e304b5b63d.jpg"
+                                    alt="TLE Home Economics Cookery" width="1024" height="1024" loading="lazy">
+                                <div class="program-copy">
+                                    <span class="campus-tag">All Campuses &bull; TLE Home Economics</span>
+                                    <h3>TLE: Cookery</h3>
+                                    <p>Culinary fundamentals, meal planning, food safety, and practical kitchen
+                                        production skills for entrepreneurial and hospitality pathways.</p>
+                                </div>
+                            </article>
+
+                            <article class="program-item" data-campus="calot">
+                                <img src="https://abrahighschool.com/assets/uploads/programs/program_1768829056_696e3080349db.jpg"
+                                    alt="TLE Industrial Arts Calot Extension" width="1024" height="1024" loading="lazy">
+                                <div class="program-copy">
+                                    <span class="campus-tag">Calot Extension &bull; TLE Trades</span>
+                                    <h3>TLE: Industrial Arts</h3>
+                                    <p>Workshop skills in carpentry, technical drafting, metalcraft, and general
+                                        maintenance designed for technical-vocational career readiness.</p>
+                                </div>
+                            </article>
+
+                            <article class="program-item" data-campus="calot">
+                                <img src="https://abrahighschool.com/assets/uploads/programs/program_1768829152_696e30e0a6f50.jpg"
+                                    alt="TLE Electrical Installation and Maintenance" width="1024" height="1024"
+                                    loading="lazy">
+                                <div class="program-copy">
+                                    <span class="campus-tag">Calot Extension &bull; TLE Electrical</span>
+                                    <h3>TLE: Electrical Installation &amp; Maintenance</h3>
+                                    <p>Practical residential and building wiring, circuit diagnostics, electrical
+                                        safety codes, and equipment maintenance training.</p>
+                                </div>
+                            </article>
+
+                            <article class="program-item" data-campus="sinalang">
+                                <img src="https://abrahighschool.com/assets/uploads/programs/program_1768833230_696e40ce435c1.jpg"
+                                    alt="TLE Crop Production Agri-Fishery Arts" width="192" height="96" loading="lazy">
+                                <div class="program-copy">
+                                    <span class="campus-tag">Sinalang Extension &bull; Agri-Fishery Arts</span>
+                                    <h3>TLE: Crop Production (AFA)</h3>
+                                    <p>Modern sustainable farming under the Agri-Fishery Arts strand, covering soil
+                                        preparation, nursery management, crop care, and agribusiness basics.</p>
+                                </div>
+                            </article>
+
+                            <article class="program-item" data-campus="sinalang">
+                                <img src="https://abrahighschool.com/assets/uploads/programs/program_1768833339_696e413b0e30c.jpg"
+                                    alt="TLE Nail Care Sinalang Extension" width="192" height="128" loading="lazy">
+                                <div class="program-copy">
+                                    <span class="campus-tag">Sinalang Extension &bull; TLE Wellness</span>
+                                    <h3>TLE: Nail Care</h3>
+                                    <p>Professional manicure, pedicure, hand &amp; foot spa techniques, nail anatomy,
+                                        sanitation standards, and nail art tailored to salon industry practice.</p>
+                                </div>
+                            </article>
+                        </div>
+                    </section>
 
                     <hr class="section-rule major-rule">
 
@@ -1017,6 +903,181 @@
                 <button type="button" id="logout" class="myapp-btn">Log out</button>
             </div>
         </section>
+    </dialog>
+
+    <dialog id="aboutDialog" class="about-dialog" closedby="any" aria-labelledby="aboutDialogTitle">
+        <div class="dialog-header">
+            <div class="dialog-brand">
+                <img src="ahs-logo.png" alt="Abra High School Seal" width="32" height="32">
+                <div>
+                    <p id="aboutDialogTitle" class="dialog-title">About Abra High School</p>
+                    <span class="dialog-sub">Vision, Mission, Core Values &amp; Heritage</span>
+                </div>
+            </div>
+            <button type="button" id="closeAboutDialog" class="dialog-close"
+                aria-label="Exit About Abra High School dialog">Exit &times;</button>
+        </div>
+
+        <div class="about-tabs" role="tablist" aria-label="About Abra High School sections">
+            <button type="button" class="about-tab is-active" role="tab" id="tab-vision-mission"
+                aria-selected="true" aria-controls="panel-vision-mission" data-about-tab="vision-mission">
+                Vision &amp; Mission
+            </button>
+            <button type="button" class="about-tab" role="tab" id="tab-core-values"
+                aria-selected="false" aria-controls="panel-core-values" data-about-tab="core-values">
+                Core Values
+            </button>
+            <button type="button" class="about-tab" role="tab" id="tab-heritage"
+                aria-selected="false" aria-controls="panel-heritage" data-about-tab="heritage">
+                Through the Ages
+            </button>
+            <button type="button" class="about-tab" role="tab" id="tab-admission"
+                aria-selected="false" aria-controls="panel-admission" data-about-tab="admission">
+                Admission Guide
+            </button>
+        </div>
+
+        <div class="about-dialog-body">
+            <section id="panel-vision-mission" class="about-panel" role="tabpanel"
+                aria-labelledby="tab-vision-mission" data-about-panel="vision-mission">
+                <div class="heading-bar">
+                    <span class="section-eyebrow">About Abra High School</span>
+                    <h2>DepEd Vision &amp; Mission</h2>
+                </div>
+                <div class="vision-mission-grid">
+                    <div>
+                        <h3 class="mini-title">DepEd Vision</h3>
+                        <p class="body-copy">
+                            We dream of Filipinos who passionately love their country and whose competencies and values
+                            enable them to realize their full potential and contribute meaningfully to building the
+                            nation. As a learner-centered public institution, the Department of Education continuously
+                            improves itself to better serve its stakeholders.
+                        </p>
+                    </div>
+                    <div>
+                        <h3 class="mini-title">DepEd Mission</h3>
+                        <p class="body-copy">
+                            To protect and promote the right of every Filipino to quality, equitable, culture-based,
+                            and complete basic education where students learn in a child-friendly, gender-sensitive,
+                            safe, and motivating environment, nurtured by teachers, administrators, families, and
+                            community stakeholders.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="panel-core-values" class="about-panel hidden" role="tabpanel"
+                aria-labelledby="tab-core-values" data-about-panel="core-values">
+                <div class="heading-bar">
+                    <span class="section-eyebrow">Institutional Pillars</span>
+                    <h2>Abra High School Core Values</h2>
+                </div>
+                <ul class="values-strip values-modal-grid" aria-label="Core Values">
+                    <li>
+                        <span class="val-num" aria-hidden="true">01</span>
+                        <div>
+                            <strong>Excellence</strong>
+                            <span>Striving for the highest standards in all we do</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="val-num" aria-hidden="true">02</span>
+                        <div>
+                            <strong>Integrity</strong>
+                            <span>Acting with honesty and strong moral principles</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="val-num" aria-hidden="true">03</span>
+                        <div>
+                            <strong>Community</strong>
+                            <span>Building strong relationships and collaboration</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="val-num" aria-hidden="true">04</span>
+                        <div>
+                            <strong>Innovation</strong>
+                            <span>Embracing new ideas and creative solutions</span>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+
+            <section id="panel-heritage" class="about-panel hidden" role="tabpanel"
+                aria-labelledby="tab-heritage" data-about-panel="heritage">
+                <div class="heading-bar">
+                    <span class="section-eyebrow">A Century of Service</span>
+                    <h2>Through the Ages (1901&ndash;Present)</h2>
+                </div>
+                <ol class="timeline-grid timeline-modal-grid">
+                    <li>
+                        <span class="year-tag">1901&ndash;1923</span>
+                        <strong>Early Foundations</strong>
+                        <span>Roots began with the arrival of the Thomasites in 1901, leading to the official
+                            inauguration of Abra High School in 1923.</span>
+                    </li>
+                    <li>
+                        <span class="year-tag">1979&ndash;1985</span>
+                        <strong>Re-Establishment</strong>
+                        <span>Re-established through Batas Pambansa Blg. 302 and reopened in School Year
+                            1984&ndash;1985.</span>
+                    </li>
+                    <li>
+                        <span class="year-tag">1989&ndash;1995</span>
+                        <strong>Special Science Pioneer</strong>
+                        <span>Enrollment surged under Free Secondary Education; AHS became one of the first schools
+                            nationwide to offer the Special Science Curriculum.</span>
+                    </li>
+                    <li>
+                        <span class="year-tag">1998&ndash;2010</span>
+                        <strong>Infrastructure Growth</strong>
+                        <span>Major buildings constructed, including the JICA Building, Main Campus Gymnasium, and
+                            school annexes.</span>
+                    </li>
+                    <li>
+                        <span class="year-tag">2011&ndash;2016</span>
+                        <strong>Home of the Champions</strong>
+                        <span>Earned regional and national recognitions across academics and athletics, and
+                            established the Calot Extension.</span>
+                    </li>
+                    <li>
+                        <span class="year-tag">2022&ndash;Present</span>
+                        <strong>A New Chapter</strong>
+                        <span>Under Principal III Dr. Jasmine P. Bringas, EdD, AHS continues to set standards of
+                            excellence across 3 campuses.</span>
+                    </li>
+                </ol>
+            </section>
+
+            <section id="panel-admission" class="about-panel hidden" role="tabpanel"
+                aria-labelledby="tab-admission" data-about-panel="admission">
+                <div class="heading-bar">
+                    <span class="section-eyebrow">Joining Abra High School</span>
+                    <h2>Enrollment &amp; Admission Guide</h2>
+                </div>
+                <div class="admission-strip">
+                    <div>
+                        <h3 class="mini-title">Enrollment Schedule &amp; Requirements</h3>
+                        <p class="body-copy">
+                            <strong>Regular:</strong> March 1&ndash;May 31 &bull;
+                            <strong>Late:</strong> June 1&ndash;July 15 &bull;
+                            <strong>Classes Open:</strong> First week of June.
+                        </p>
+                        <p class="body-copy">
+                            <strong>Requirements:</strong> Application Form, PSA Birth Certificate, Report Card / TOR,
+                            Certificate of Good Moral Character, and 2&times;2 ID photos (4 copies).
+                        </p>
+                    </div>
+                    <ol class="steps-inline steps-modal-grid">
+                        <li><span>1</span>Submit Requirements</li>
+                        <li><span>2</span>SSC Assessment Test</li>
+                        <li><span>3</span>Interview &amp; Evaluation</li>
+                        <li><span>4</span>Complete Enrollment</li>
+                    </ol>
+                </div>
+            </section>
+        </div>
     </dialog>
 </body>
 

@@ -16,7 +16,7 @@ if (splash && pageShell) {
 
         splash.classList.add("is-leaving");
         setTimeout(finishReveal, 420);
-    }, 5000);
+    }, 800);
 }
 
 const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
@@ -40,7 +40,7 @@ if (themeToggle) {
         const rendered = getStoredScheme() ?? "light";
         const target = rendered === "dark" ? "light" : "dark";
 
-        try { localStorage.setItem("theme", target); } catch (e) {}
+        try { localStorage.setItem("theme", target); } catch (e) { }
         applyScheme(target);
     });
 }
@@ -341,10 +341,170 @@ const scrollTopFab = document.getElementById("scrollTopFab");
 const trackedTargets = primaryNavLinks
     .map((link) => document.querySelector(link.getAttribute("href")))
     .filter(Boolean);
-const scrollFlowIds = ["about", "identity", "programs", "facilities", "campuses", "contact"];
+const aboutMenuBtn = document.getElementById("aboutMenuBtn");
+const aboutMenu = document.getElementById("aboutMenu");
+const aboutDialog = document.getElementById("aboutDialog");
+const closeAboutDialog = document.getElementById("closeAboutDialog");
+const aboutTabs = Array.from(document.querySelectorAll("[data-about-tab]"));
+const aboutPanels = Array.from(document.querySelectorAll("[data-about-panel]"));
+const aboutDialogBody = aboutDialog ? aboutDialog.querySelector(".about-dialog-body") : null;
+const supportsPopoverApi = Object.hasOwn(HTMLElement.prototype, "popover");
+const supportsAnchorArea = CSS.supports("position-area", "block-end");
+
+function positionAboutMenuFallback() {
+    if (supportsAnchorArea || !aboutMenuBtn || !aboutMenu) return;
+    const rect = aboutMenuBtn.getBoundingClientRect();
+    const menuRect = aboutMenu.getBoundingClientRect();
+    const menuWidth = menuRect.width || 300;
+    const menuHeight = menuRect.height || 240;
+    const left = Math.max(8, Math.min(rect.left, window.innerWidth - menuWidth - 8));
+    let top = rect.bottom + 4;
+    if (top + menuHeight > window.innerHeight - 8 && rect.top - menuHeight - 4 > 8) {
+        top = rect.top - menuHeight - 4;
+    }
+    aboutMenu.style.left = `${left}px`;
+    aboutMenu.style.top = `${top}px`;
+}
+
+function closeAboutMenu() {
+    if (!aboutMenu) return;
+    if (supportsPopoverApi) {
+        if (aboutMenu.matches(":popover-open")) aboutMenu.hidePopover();
+    } else {
+        aboutMenu.classList.remove(":popover-open");
+        if (aboutMenuBtn) aboutMenuBtn.classList.remove("is-open");
+    }
+}
+
+if (aboutMenuBtn && aboutMenu) {
+    const dropdownItems = Array.from(aboutMenu.querySelectorAll(".dropdown-item"));
+
+    if (supportsPopoverApi) {
+        aboutMenu.addEventListener("toggle", (event) => {
+            const isOpen = event.newState === "open";
+            aboutMenuBtn.classList.toggle("is-open", isOpen);
+            if (isOpen) positionAboutMenuFallback();
+        });
+    } else {
+        aboutMenuBtn.addEventListener("click", () => {
+            const nextOpen = !aboutMenu.classList.contains(":popover-open");
+            aboutMenu.classList.toggle(":popover-open", nextOpen);
+            aboutMenuBtn.classList.toggle("is-open", nextOpen);
+            if (nextOpen) positionAboutMenuFallback();
+        });
+        document.addEventListener("click", (event) => {
+            if (!aboutMenu.contains(event.target) && !aboutMenuBtn.contains(event.target)) {
+                closeAboutMenu();
+            }
+        });
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") closeAboutMenu();
+        });
+    }
+
+    window.addEventListener("resize", () => {
+        if (aboutMenuBtn.classList.contains("is-open")) {
+            positionAboutMenuFallback();
+        }
+    }, { passive: true });
+
+    aboutMenuBtn.addEventListener("keydown", (event) => {
+        if (event.key !== "ArrowDown") return;
+        event.preventDefault();
+        if (supportsPopoverApi) {
+            if (!aboutMenu.matches(":popover-open")) aboutMenu.showPopover();
+        } else {
+            aboutMenu.classList.add(":popover-open");
+            aboutMenuBtn.classList.add("is-open");
+            positionAboutMenuFallback();
+        }
+        if (dropdownItems[0]) dropdownItems[0].focus();
+    });
+
+    aboutMenu.addEventListener("keydown", (event) => {
+        if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return;
+        const idx = dropdownItems.indexOf(document.activeElement);
+        if (idx < 0) return;
+        event.preventDefault();
+        const nextIdx = event.key === "Home"
+            ? 0
+            : event.key === "End"
+                ? dropdownItems.length - 1
+                : (idx + (event.key === "ArrowUp" ? -1 : 1) + dropdownItems.length) % dropdownItems.length;
+        dropdownItems[nextIdx].focus();
+    });
+}
+
+function selectAboutTab(tabId) {
+    aboutTabs.forEach((tab) => {
+        const active = tab.dataset.aboutTab === tabId;
+        tab.classList.toggle("is-active", active);
+        tab.setAttribute("aria-selected", active ? "true" : "false");
+        tab.tabIndex = active ? 0 : -1;
+    });
+    aboutPanels.forEach((panel) => {
+        panel.classList.toggle("hidden", panel.dataset.aboutPanel !== tabId);
+    });
+    if (aboutDialogBody) aboutDialogBody.scrollTop = 0;
+}
+
+document.querySelectorAll("[data-open-about]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+        if (!aboutDialog) return;
+        closeAboutMenu();
+        setMobileMenuOpen(false);
+        selectAboutTab(btn.dataset.openAbout || "vision-mission");
+        aboutDialog.removeAttribute("data-closing");
+        aboutDialog.showModal();
+    });
+});
+
+aboutTabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => {
+        selectAboutTab(tab.dataset.aboutTab);
+    });
+
+    tab.addEventListener("keydown", (event) => {
+        if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+        event.preventDefault();
+        const nextIdx = event.key === "Home"
+            ? 0
+            : event.key === "End"
+                ? aboutTabs.length - 1
+                : (index + (event.key === "ArrowLeft" ? -1 : 1) + aboutTabs.length) % aboutTabs.length;
+        aboutTabs[nextIdx].focus();
+        selectAboutTab(aboutTabs[nextIdx].dataset.aboutTab);
+    });
+});
+
+if (closeAboutDialog && aboutDialog) {
+    closeAboutDialog.addEventListener("click", () => closeTopLayer(aboutDialog));
+
+    aboutDialog.addEventListener("cancel", (event) => {
+        event.preventDefault();
+        closeTopLayer(aboutDialog);
+    });
+
+    if (!("closedBy" in HTMLDialogElement.prototype)) {
+        const isOutside = (event) => {
+            const r = aboutDialog.getBoundingClientRect();
+            return event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom;
+        };
+        let pressedOutside = false;
+        aboutDialog.addEventListener("pointerdown", (event) => {
+            pressedOutside = isOutside(event);
+        });
+        aboutDialog.addEventListener("pointerup", (event) => {
+            if (pressedOutside && isOutside(event)) closeTopLayer(aboutDialog);
+        });
+    }
+}
+
+const scrollFlowIds = ["about", "news", "programs", "facilities", "campuses", "contact"];
 const supportsScrollTimeline = CSS.supports("animation-timeline", "scroll()");
 
 function setMobileMenuOpen(open) {
+    if (!open) closeAboutMenu();
     if (!menuToggle || !primaryNavMenu) return;
     menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
     primaryNavMenu.classList.toggle("is-open", open);
