@@ -2160,6 +2160,87 @@ dialog:modal {
     grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+.directory-hymn-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem 1.25rem;
+    padding: 1.05rem 1.2rem;
+    background-color: var(--bg-subtle);
+    border-inline-start: 3px solid var(--gold-500);
+    border-radius: 6px;
+}
+
+.hymn-lyrics-sheet {
+    background-color: var(--bg-subtle);
+    border-block-start: 3px solid var(--gold-500);
+    border-radius: 8px;
+    padding: 1.65rem 1.5rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 1.35rem;
+}
+
+.hymn-stanza-label {
+    display: block;
+    font-size: 0.76rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--gold-600);
+    margin-block-end: 0.45rem;
+}
+
+.hymn-stanza p {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.08rem;
+    line-height: 1.85;
+    color: var(--text-main);
+}
+
+.hymn-stanza-chorus {
+    padding: 1.15rem 1.25rem;
+    background-color: var(--surface);
+    border-inline: 3px solid var(--gold-500);
+    border-radius: 6px;
+}
+
+.hymn-stanza-outro p {
+    font-weight: 700;
+    color: var(--emerald-800);
+}
+
+.hymn-player {
+    margin-block-start: 1.25rem;
+    padding: 0.9rem 1.15rem;
+    background-color: var(--bg-subtle);
+    border: 1px solid var(--rule-color);
+    border-radius: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.25rem;
+}
+
+.hymn-player-meta .hymn-stanza-label {
+    margin-block-end: 0.1rem;
+}
+
+.hymn-player-meta strong {
+    font-size: 0.96rem;
+    color: var(--emerald-900);
+}
+
+.hymn-player audio {
+    inline-size: min(100%, 360px);
+    block-size: 40px;
+}
+
 .scroll-top-fab {
     position: fixed;
     inset-inline-end: clamp(1rem, 2vw, 1.75rem);

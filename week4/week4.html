@@ -15,8 +15,8 @@
     </script>
     <title>Abra High School - Home of the Champions</title>
     <link rel="icon" href="ahs-logo.png">
-    <link rel="stylesheet" href="styles.css?v=6">
-    <script src="script.js?v=3" defer></script>
+    <link rel="stylesheet" href="styles.css?v=7">
+    <script src="script.js?v=4" defer></script>
 </head>
 
 <body>
@@ -112,6 +112,10 @@
                             <button type="button" class="dropdown-item" data-open-about="admission">
                                 <strong>Enrollment &amp; Admission Guide</strong>
                                 <span>Schedule, requirements &amp; 4 steps</span>
+                            </button>
+                            <button type="button" class="dropdown-item" data-open-about="hymn">
+                                <strong>Alma Mater Hymn</strong>
+                                <span>Official AHS Hymn lyrics &amp; audio</span>
                             </button>
                         </div>
                     </div>
@@ -766,7 +770,7 @@
                         <section class="editorial-section content-block" aria-labelledby="faculty-heading">
                             <div class="heading-bar">
                                 <span class="section-eyebrow">School Leadership &amp; Community</span>
-                                <h2 id="faculty-heading">Faculty Directory &amp; AHS Hymn</h2>
+                                <h2 id="faculty-heading">Faculty &amp; Personnel Directory</h2>
                             </div>
 
                             <p class="office-hours-note"><strong>Office Hours:</strong> Monday &ndash; Friday, 8:00 AM
@@ -811,15 +815,15 @@
                                 </table>
                             </div>
 
-                            <blockquote class="hymn-block">
-                                <span class="hymn-label">Abra High School Alma Mater Hymn</span>
-                                <p>
-                                    O Alma Mater fair and dear, thy sons and daughters far and near, with hope so fond
-                                    of memories, we sing our song of love and praise. Abra High School beloved, thy
-                                    faithful children here we are; we'll forever remain loyal and sincere. So, unto the
-                                    march, because we love you so much. Onward!
-                                </p>
-                            </blockquote>
+                            <div class="directory-hymn-cta">
+                                <div>
+                                    <span class="hymn-label">Official School Song</span>
+                                    <p class="body-copy">View the full lyrics and listen to the Abra High School Alma
+                                        Mater Hymn.</p>
+                                </div>
+                                <button type="button" class="btn-solid" data-open-about="hymn">Open Alma Mater
+                                    Hymn</button>
+                            </div>
                         </section>
                     </div>
                 </div>
@@ -934,6 +938,10 @@
             <button type="button" class="about-tab" role="tab" id="tab-admission"
                 aria-selected="false" aria-controls="panel-admission" data-about-tab="admission">
                 Admission Guide
+            </button>
+            <button type="button" class="about-tab" role="tab" id="tab-hymn"
+                aria-selected="false" aria-controls="panel-hymn" data-about-tab="hymn">
+                Alma Mater Hymn
             </button>
         </div>
 
@@ -1075,6 +1083,72 @@
                         <li><span>3</span>Interview &amp; Evaluation</li>
                         <li><span>4</span>Complete Enrollment</li>
                     </ol>
+                </div>
+            </section>
+
+            <section id="panel-hymn" class="about-panel hidden" role="tabpanel"
+                aria-labelledby="tab-hymn" data-about-panel="hymn">
+                <div class="heading-bar">
+                    <span class="section-eyebrow">Official School Song</span>
+                    <h2>Abra High School Alma Mater Hymn</h2>
+                </div>
+
+                <div class="hymn-lyrics-sheet">
+                    <div class="hymn-stanza">
+                        <span class="hymn-stanza-label">Verse</span>
+                        <p>
+                            O Alma Mater fair and dear,<br>
+                            Thy sons and daughters far and near,<br>
+                            With hope so fond of memories,<br>
+                            We sing our song of love and praise.<br>
+                            So, unto the march,<br>
+                            Because we love you so much.
+                        </p>
+                    </div>
+
+                    <div class="hymn-stanza hymn-stanza-chorus">
+                        <span class="hymn-stanza-label">Chorus</span>
+                        <p>
+                            Abra High School beloved,<br>
+                            Thy faithful children here we are,<br>
+                            We'll forever remain loyal and sincere.<br>
+                            For you are the pride,<br>
+                            Abra's fair, and may that love last.<br>
+                            So, unto the march,<br>
+                            Because we love you so much.<br>
+                            Onward!
+                        </p>
+                    </div>
+
+                    <div class="hymn-stanza">
+                        <span class="hymn-stanza-label">Reprise</span>
+                        <p>
+                            Abra High School beloved,<br>
+                            Thy faithful children here we are,<br>
+                            We'll forever remain loyal and sincere.<br>
+                            For you are the pride,<br>
+                            Abra's fair, and may that love last.<br>
+                            So, unto the march,<br>
+                            Because we love you so much.
+                        </p>
+                    </div>
+
+                    <div class="hymn-stanza hymn-stanza-outro">
+                        <p>
+                            So, unto the march,<br>
+                            Because we love you so much.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="hymn-player">
+                    <div class="hymn-player-meta">
+                        <span class="hymn-stanza-label">Official Audio</span>
+                        <strong>Abra High School Hymn</strong>
+                    </div>
+                    <audio id="hymnAudio" controls preload="none">
+                        <source src="https://abrahighschool.com/assets/audio/abrahigh_hymn.mp3" type="audio/mpeg">
+                    </audio>
                 </div>
             </section>
         </div>

@@ -348,6 +348,7 @@ const closeAboutDialog = document.getElementById("closeAboutDialog");
 const aboutTabs = Array.from(document.querySelectorAll("[data-about-tab]"));
 const aboutPanels = Array.from(document.querySelectorAll("[data-about-panel]"));
 const aboutDialogBody = aboutDialog ? aboutDialog.querySelector(".about-dialog-body") : null;
+const hymnAudio = document.getElementById("hymnAudio");
 const supportsPopoverApi = Object.hasOwn(HTMLElement.prototype, "popover");
 const supportsAnchorArea = CSS.supports("position-area", "block-end");
 
@@ -445,6 +446,9 @@ function selectAboutTab(tabId) {
     aboutPanels.forEach((panel) => {
         panel.classList.toggle("hidden", panel.dataset.aboutPanel !== tabId);
     });
+    if (tabId !== "hymn" && hymnAudio && !hymnAudio.paused) {
+        hymnAudio.pause();
+    }
     if (aboutDialogBody) aboutDialogBody.scrollTop = 0;
 }
 
@@ -478,12 +482,22 @@ aboutTabs.forEach((tab, index) => {
 });
 
 if (closeAboutDialog && aboutDialog) {
-    closeAboutDialog.addEventListener("click", () => closeTopLayer(aboutDialog));
+    const stopHymnAudio = () => {
+        if (hymnAudio && !hymnAudio.paused) hymnAudio.pause();
+    };
+
+    closeAboutDialog.addEventListener("click", () => {
+        stopHymnAudio();
+        closeTopLayer(aboutDialog);
+    });
 
     aboutDialog.addEventListener("cancel", (event) => {
         event.preventDefault();
+        stopHymnAudio();
         closeTopLayer(aboutDialog);
     });
+
+    aboutDialog.addEventListener("close", stopHymnAudio);
 
     if (!("closedBy" in HTMLDialogElement.prototype)) {
         const isOutside = (event) => {
