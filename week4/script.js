@@ -21,11 +21,6 @@ if (splash && pageShell) {
 
 const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
 const themeToggle = document.getElementById("themeToggle");
-const darkMedia = window.matchMedia("(prefers-color-scheme: dark)");
-
-function getSystemScheme() {
-    return darkMedia.matches ? "dark" : "light";
-}
 
 function getStoredScheme() {
     try {
@@ -37,13 +32,12 @@ function getStoredScheme() {
 }
 
 function applyScheme(stored) {
-    colorSchemeMeta.content = stored ?? "light dark";
+    colorSchemeMeta.content = stored ?? "light";
 }
 
 if (themeToggle) {
     themeToggle.addEventListener("click", () => {
-        const system = getSystemScheme();
-        const rendered = getStoredScheme() ?? system;
+        const rendered = getStoredScheme() ?? "light";
         const target = rendered === "dark" ? "light" : "dark";
 
         try { localStorage.setItem("theme", target); } catch (e) {}

@@ -4,14 +4,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="color-scheme" content="light dark">
+    <meta name="color-scheme" content="light">
     <script>
         try {
             const saved = localStorage.getItem("theme") || localStorage.getItem("color-scheme");
             if (saved === "light" || saved === "dark") {
                 document.querySelector('meta[name="color-scheme"]').content = saved;
             }
-        } catch (e) {}
+        } catch (e) { }
     </script>
     <title>Abra High School - Home of the Champions</title>
     <link rel="icon" href="ahs-logo.png">
@@ -22,8 +22,7 @@
 <body>
     <section id="splash" class="splash-screen" aria-label="Loading Abra High School Portal">
         <div class="splash-emblem">
-            <img class="splash-logo" src="ahs-logo.png"
-                alt="Abra High School Official Seal" width="116" height="116">
+            <img class="splash-logo" src="ahs-logo.png" alt="Abra High School Official Seal" width="116" height="116">
         </div>
         <p class="splash-title">Abra High School</p>
         <p class="splash-sub">Home of the Champions &bull; Bangued, Abra &bull; Est. 1923</p>
@@ -34,8 +33,7 @@
         <header class="masthead">
             <div class="band-inner masthead-inner">
                 <a href="#about" class="brand-lockup">
-                    <img class="logo" src="ahs-logo.png"
-                        alt="Abra High School Official Seal" width="68" height="68">
+                    <img class="logo" src="ahs-logo.png" alt="Abra High School Official Seal" width="68" height="68">
                     <span class="brand-copy">
                         <span class="brand-eyebrow">DepEd CAR &bull; Home of the Champions &bull; Est. 1923</span>
                         <span class="brand-rule" aria-hidden="true"></span>
@@ -157,14 +155,17 @@
                         </figure>
 
                         <div class="slide-controls">
-                            <button type="button" id="slidePrev" class="slide-btn" aria-label="Previous slide">&lsaquo;</button>
+                            <button type="button" id="slidePrev" class="slide-btn"
+                                aria-label="Previous slide">&lsaquo;</button>
                             <div class="slide-dots" role="group" aria-label="Select campus photo">
-                                <button type="button" class="slide-dot is-active" data-slide="0" aria-label="Slide 1"></button>
+                                <button type="button" class="slide-dot is-active" data-slide="0"
+                                    aria-label="Slide 1"></button>
                                 <button type="button" class="slide-dot" data-slide="1" aria-label="Slide 2"></button>
                                 <button type="button" class="slide-dot" data-slide="2" aria-label="Slide 3"></button>
                                 <button type="button" class="slide-dot" data-slide="3" aria-label="Slide 4"></button>
                             </div>
-                            <button type="button" id="slideNext" class="slide-btn" aria-label="Next slide">&rsaquo;</button>
+                            <button type="button" id="slideNext" class="slide-btn"
+                                aria-label="Next slide">&rsaquo;</button>
                         </div>
                     </div>
                 </div>
@@ -239,32 +240,38 @@
                                     <li>
                                         <span class="year-tag">1901&ndash;1923</span>
                                         <strong>Early Foundations</strong>
-                                        <span>Roots began with the arrival of the Thomasites in 1901, leading to the official inauguration of Abra High School in 1923.</span>
+                                        <span>Roots began with the arrival of the Thomasites in 1901, leading to the
+                                            official inauguration of Abra High School in 1923.</span>
                                     </li>
                                     <li>
                                         <span class="year-tag">1979&ndash;1985</span>
                                         <strong>Re-Establishment</strong>
-                                        <span>Re-established through Batas Pambansa Blg. 302 and reopened in School Year 1984&ndash;1985.</span>
+                                        <span>Re-established through Batas Pambansa Blg. 302 and reopened in School Year
+                                            1984&ndash;1985.</span>
                                     </li>
                                     <li>
                                         <span class="year-tag">1989&ndash;1995</span>
                                         <strong>Special Science Pioneer</strong>
-                                        <span>Enrollment surged under Free Secondary Education; AHS became one of the first schools nationwide to offer the Special Science Curriculum.</span>
+                                        <span>Enrollment surged under Free Secondary Education; AHS became one of the
+                                            first schools nationwide to offer the Special Science Curriculum.</span>
                                     </li>
                                     <li>
                                         <span class="year-tag">1998&ndash;2010</span>
                                         <strong>Infrastructure Growth</strong>
-                                        <span>Major buildings constructed, including the JICA Building, Main Campus Gymnasium, and school annexes.</span>
+                                        <span>Major buildings constructed, including the JICA Building, Main Campus
+                                            Gymnasium, and school annexes.</span>
                                     </li>
                                     <li>
                                         <span class="year-tag">2011&ndash;2016</span>
                                         <strong>Home of the Champions</strong>
-                                        <span>Earned regional and national recognitions across academics and athletics, and established the Calot Extension.</span>
+                                        <span>Earned regional and national recognitions across academics and athletics,
+                                            and established the Calot Extension.</span>
                                     </li>
                                     <li>
                                         <span class="year-tag">2022&ndash;Present</span>
                                         <strong>A New Chapter</strong>
-                                        <span>Under Principal III Dr. Jasmine P. Bringas, EdD, AHS continues to set standards of excellence across 3 campuses.</span>
+                                        <span>Under Principal III Dr. Jasmine P. Bringas, EdD, AHS continues to set
+                                            standards of excellence across 3 campuses.</span>
                                     </li>
                                 </ol>
 
@@ -303,10 +310,12 @@
 
                                     <div class="filter-bar" data-filter-group="programs" role="group"
                                         aria-label="Filter programs by campus">
-                                        <button type="button" class="filter-btn is-active" data-filter="all">All (12)</button>
+                                        <button type="button" class="filter-btn is-active" data-filter="all">All
+                                            (12)</button>
                                         <button type="button" class="filter-btn" data-filter="main">Main</button>
                                         <button type="button" class="filter-btn" data-filter="calot">Calot</button>
-                                        <button type="button" class="filter-btn" data-filter="sinalang">Sinalang</button>
+                                        <button type="button" class="filter-btn"
+                                            data-filter="sinalang">Sinalang</button>
                                     </div>
                                 </div>
 
@@ -317,7 +326,8 @@
                                         <div class="program-copy">
                                             <span class="campus-tag">All Campuses &bull; Grades 7&ndash;10</span>
                                             <h3>Regular Junior High School</h3>
-                                            <p>Core DepEd secondary curriculum building strong foundations across Mathematics, Science, Languages, Social Studies, and MAPEH.</p>
+                                            <p>Core DepEd secondary curriculum building strong foundations across
+                                                Mathematics, Science, Languages, Social Studies, and MAPEH.</p>
                                         </div>
                                     </article>
 
@@ -327,7 +337,9 @@
                                         <div class="program-copy">
                                             <span class="campus-tag">Main Campus &bull; Honors Track</span>
                                             <h3>Special Science Class (SSC)</h3>
-                                            <p>Advanced Science, Technology, and Math curriculum featuring Biotechnology, Research, and advanced Physics &amp; Chemistry with dedicated lab work.</p>
+                                            <p>Advanced Science, Technology, and Math curriculum featuring
+                                                Biotechnology, Research, and advanced Physics &amp; Chemistry with
+                                                dedicated lab work.</p>
                                         </div>
                                     </article>
 
@@ -337,7 +349,9 @@
                                         <div class="program-copy">
                                             <span class="campus-tag">Main Campus &bull; Senior High</span>
                                             <h3>General Academic Strand (GAS)</h3>
-                                            <p>Flexible interdisciplinary track blending Humanities, Social Sciences, Organization &amp; Management, and Applied Economics for broad college readiness.</p>
+                                            <p>Flexible interdisciplinary track blending Humanities, Social Sciences,
+                                                Organization &amp; Management, and Applied Economics for broad college
+                                                readiness.</p>
                                         </div>
                                     </article>
 
@@ -348,17 +362,21 @@
                                         <div class="program-copy">
                                             <span class="campus-tag">Main Campus &bull; Senior High</span>
                                             <h3>Humanities &amp; Social Sciences (HUMSS)</h3>
-                                            <p>Prepares learners for Law, Education, Communication, Psychology, and Public Service through Sociology, Politics, Literature, and writing.</p>
+                                            <p>Prepares learners for Law, Education, Communication, Psychology, and
+                                                Public Service through Sociology, Politics, Literature, and writing.</p>
                                         </div>
                                     </article>
 
                                     <article class="program-item" data-campus="main">
                                         <img src="https://abrahighschool.com/assets/uploads/programs/program_1768832032_696e3c2026507.jpg"
-                                            alt="Shielded Metal Arc Welding SMAW" width="239" height="200" loading="lazy">
+                                            alt="Shielded Metal Arc Welding SMAW" width="239" height="200"
+                                            loading="lazy">
                                         <div class="program-copy">
                                             <span class="campus-tag">Main Campus &bull; TVL Industrial</span>
                                             <h3>SMAW (Shielded Metal Arc Welding)</h3>
-                                            <p>Hands-on welding training for fabrication, construction, and manufacturing—covering flux-coated electrodes, blueprint reading, and shop safety.</p>
+                                            <p>Hands-on welding training for fabrication, construction, and
+                                                manufacturing, covering flux-coated electrodes, blueprint reading, and
+                                                shop safety.</p>
                                         </div>
                                     </article>
 
@@ -368,7 +386,9 @@
                                         <div class="program-copy">
                                             <span class="campus-tag">Main Campus &bull; TVL Hospitality</span>
                                             <h3>Food &amp; Beverage Services</h3>
-                                            <p>Practical hospitality skills in food preparation, table setting, coffee &amp; beverage crafting, guest service standards, and kitchen sanitation.</p>
+                                            <p>Practical hospitality skills in food preparation, table setting, coffee
+                                                &amp; beverage crafting, guest service standards, and kitchen
+                                                sanitation.</p>
                                         </div>
                                     </article>
 
@@ -378,7 +398,8 @@
                                         <div class="program-copy">
                                             <span class="campus-tag">Main Campus &bull; TVL Wellness</span>
                                             <h3>Beauty Care</h3>
-                                            <p>Applied cosmetology and personal wellness covering nail care, hand &amp; foot spa treatments, facials, body scrubs, and basic hairdressing.</p>
+                                            <p>Applied cosmetology and personal wellness covering nail care, hand &amp;
+                                                foot spa treatments, facials, body scrubs, and basic hairdressing.</p>
                                         </div>
                                     </article>
 
@@ -387,8 +408,9 @@
                                             alt="TLE Home Economics Cookery" width="1024" height="1024" loading="lazy">
                                         <div class="program-copy">
                                             <span class="campus-tag">All Campuses &bull; TLE Home Economics</span>
-                                            <h3>TLE &mdash; Cookery</h3>
-                                            <p>Culinary fundamentals, meal planning, food safety, and practical kitchen production skills for entrepreneurial and hospitality pathways.</p>
+                                            <h3>TLE: Cookery</h3>
+                                            <p>Culinary fundamentals, meal planning, food safety, and practical kitchen
+                                                production skills for entrepreneurial and hospitality pathways.</p>
                                         </div>
                                     </article>
 
@@ -398,8 +420,9 @@
                                             loading="lazy">
                                         <div class="program-copy">
                                             <span class="campus-tag">Calot Extension &bull; TLE Trades</span>
-                                            <h3>TLE &mdash; Industrial Arts</h3>
-                                            <p>Workshop skills in carpentry, technical drafting, metalcraft, and general maintenance designed for technical-vocational career readiness.</p>
+                                            <h3>TLE: Industrial Arts</h3>
+                                            <p>Workshop skills in carpentry, technical drafting, metalcraft, and general
+                                                maintenance designed for technical-vocational career readiness.</p>
                                         </div>
                                     </article>
 
@@ -409,8 +432,9 @@
                                             loading="lazy">
                                         <div class="program-copy">
                                             <span class="campus-tag">Calot Extension &bull; TLE Electrical</span>
-                                            <h3>TLE &mdash; Electrical Installation &amp; Maintenance</h3>
-                                            <p>Practical residential and building wiring, circuit diagnostics, electrical safety codes, and equipment maintenance training.</p>
+                                            <h3>TLE: Electrical Installation &amp; Maintenance</h3>
+                                            <p>Practical residential and building wiring, circuit diagnostics,
+                                                electrical safety codes, and equipment maintenance training.</p>
                                         </div>
                                     </article>
 
@@ -420,18 +444,23 @@
                                             loading="lazy">
                                         <div class="program-copy">
                                             <span class="campus-tag">Sinalang Extension &bull; Agri-Fishery Arts</span>
-                                            <h3>TLE &mdash; Crop Production (AFA)</h3>
-                                            <p>Modern sustainable farming under the Agri-Fishery Arts strand—covering soil preparation, nursery management, crop care, and agribusiness basics.</p>
+                                            <h3>TLE: Crop Production (AFA)</h3>
+                                            <p>Modern sustainable farming under the Agri-Fishery Arts strand, covering
+                                                soil preparation, nursery management, crop care, and agribusiness
+                                                basics.</p>
                                         </div>
                                     </article>
 
                                     <article class="program-item" data-campus="sinalang">
                                         <img src="https://abrahighschool.com/assets/uploads/programs/program_1768833339_696e413b0e30c.jpg"
-                                            alt="TLE Nail Care Sinalang Extension" width="192" height="128" loading="lazy">
+                                            alt="TLE Nail Care Sinalang Extension" width="192" height="128"
+                                            loading="lazy">
                                         <div class="program-copy">
                                             <span class="campus-tag">Sinalang Extension &bull; TLE Wellness</span>
-                                            <h3>TLE &mdash; Nail Care</h3>
-                                            <p>Professional manicure, pedicure, hand &amp; foot spa techniques, nail anatomy, sanitation standards, and nail art tailored to salon industry practice.</p>
+                                            <h3>TLE: Nail Care</h3>
+                                            <p>Professional manicure, pedicure, hand &amp; foot spa techniques, nail
+                                                anatomy, sanitation standards, and nail art tailored to salon industry
+                                                practice.</p>
                                         </div>
                                     </article>
                                 </div>
@@ -453,7 +482,8 @@
                                     <span class="news-meta">Jan 17, 2026 &bull; Main Campus</span>
                                     <h3>AHS Scoreboard Update</h3>
                                     <p>Kicks, checkmates, and home runs! Abra High School racks up victories in
-                                        Taekwondo, Chess, and Baseball—covered by student publication <em>The Herald</em>.</p>
+                                        Taekwondo, Chess, and Baseball, covered by student publication <em>The
+                                            Herald</em>.</p>
                                 </article>
 
                                 <article class="news-item">
@@ -462,8 +492,10 @@
                                         loading="lazy">
                                     <span class="news-meta">Jan 17, 2026 &bull; Main Campus</span>
                                     <h3>Abra High Students Shine in Dance Palooza 2026</h3>
-                                    <p>Grade 9 Festival Dance winners: 9 Godwit (1st), 9 Stork (2nd), 9 Rutherford (3rd).
-                                        Grade 10 Hip Hop winners: 10 Oriole (1st), 10 Newton (2nd), 10 Einstein (3rd), led
+                                    <p>Grade 9 Festival Dance winners: 9 Godwit (1st), 9 Stork (2nd), 9 Rutherford
+                                        (3rd).
+                                        Grade 10 Hip Hop winners: 10 Oriole (1st), 10 Newton (2nd), 10 Einstein (3rd),
+                                        led
                                         by MAPEH OIC Amilcare Panelo.</p>
                                 </article>
 
@@ -471,7 +503,8 @@
                                     <span class="news-meta">Jan 19, 2026 &bull; Calot Extension</span>
                                     <h3>Calot Extension Congratulates Newly Promoted Teachers</h3>
                                     <p>Four faculty members took their Expanded Career Progression oath administered by
-                                        DepEd CAR Regional Director Dr. Estela P. Leon-Cari&ntilde;o: Leo Mark D. Vasquez
+                                        DepEd CAR Regional Director Dr. Estela P. Leon-Cari&ntilde;o: Leo Mark D.
+                                        Vasquez
                                         (T-VI), Robert B. Be&ntilde;as (T-V), Jelly P. Galinte (T-III), and Rebelin B.
                                         Sambo (T-III).</p>
                                 </article>
@@ -491,12 +524,15 @@
                                     <img src="https://abrahighschool.com/assets/uploads/announcement/ann_1768897563_696f3c1b49b64.jpg"
                                         alt="Attention Incoming Grade 7 Learners enrollment requirements" width="1920"
                                         height="1080" loading="lazy">
-                                    <p><strong>Nov 26, 2025 (Main Campus):</strong> Attention, incoming Grade 7 learners!
-                                        Prepare your PSA birth certificate, report card, good moral certificate, and 2&times;2
+                                    <p><strong>Nov 26, 2025 (Main Campus):</strong> Attention, incoming Grade 7
+                                        learners!
+                                        Prepare your PSA birth certificate, report card, good moral certificate, and
+                                        2&times;2
                                         photos for early enrollment.</p>
                                 </div>
                                 <p><strong>Jan 16, 2026 (All Branches &bull; Past Event):</strong> Welcome to the new
-                                    semester—celebrating learning, character, and student leadership across all three AHS
+                                    semester, celebrating learning, character, and student leadership across all three
+                                    AHS
                                     campuses.</p>
                             </div>
 
@@ -563,15 +599,17 @@
                                     alt="Abra High School Admin Office" width="2048" height="1536" loading="lazy">
                                 <span class="campus-tag">Main Campus</span>
                                 <h3>Admin Office</h3>
-                                <p>Houses the Principal's Office, Guidance Office, and central administrative services.</p>
+                                <p>Houses the Principal's Office, Guidance Office, and central administrative services.
+                                </p>
                             </article>
 
                             <article class="facility-item" data-campus="main">
                                 <img src="https://abrahighschool.com/assets/uploads/facilities/facility_6975b0d2b55694.91928321.jpg"
                                     alt="SSC Science Class Building" width="3024" height="4032" loading="lazy">
                                 <span class="campus-tag">Main Campus</span>
-                                <h3>SSC &mdash; Science Class Building</h3>
-                                <p>Dedicated home of the Special Science Curriculum for research, biotechnology, and advanced lab sessions.</p>
+                                <h3>SSC: Science Class Building</h3>
+                                <p>Dedicated home of the Special Science Curriculum for research, biotechnology, and
+                                    advanced lab sessions.</p>
                             </article>
 
                             <article class="facility-item" data-campus="main">
@@ -579,7 +617,8 @@
                                     alt="Abra High School Library" width="4032" height="3024" loading="lazy">
                                 <span class="campus-tag">Main Campus</span>
                                 <h3>School Library</h3>
-                                <p>Quiet reading and research hub managed by School Librarian Ma'am Sonia M. Barbero.</p>
+                                <p>Quiet reading and research hub managed by School Librarian Ma'am Sonia M. Barbero.
+                                </p>
                             </article>
 
                             <article class="facility-item" data-campus="main">
@@ -587,7 +626,8 @@
                                     alt="Main Campus Gymnasium" width="4032" height="3024" loading="lazy">
                                 <span class="campus-tag">Main Campus</span>
                                 <h3>Main Campus Gymnasium</h3>
-                                <p>Multi-purpose covered court hosting school assemblies, Dance Palooza, and athletic meets.</p>
+                                <p>Multi-purpose covered court hosting school assemblies, Dance Palooza, and athletic
+                                    meets.</p>
                             </article>
 
                             <article class="facility-item" data-campus="main">
@@ -595,7 +635,8 @@
                                     alt="Grade 7 Building Main Campus" width="2048" height="1536" loading="lazy">
                                 <span class="campus-tag">Main Campus &bull; 9 Sections</span>
                                 <h3>Grade 7 Building</h3>
-                                <p>Sections: Calypso, Seagull, Chaffinch, Kestrel, Puffin, Peahen, Canary, Goldcrest, and Haribon.</p>
+                                <p>Sections: Calypso, Seagull, Chaffinch, Kestrel, Puffin, Peahen, Canary, Goldcrest,
+                                    and Haribon.</p>
                             </article>
 
                             <article class="facility-item" data-campus="main">
@@ -624,18 +665,22 @@
 
                             <article class="facility-item" data-campus="main">
                                 <img src="https://abrahighschool.com/assets/uploads/facilities/facility_697985cbeeaa63.59360159.jpg"
-                                    alt="Grade 11 Building Senior High School" width="2048" height="1536" loading="lazy">
+                                    alt="Grade 11 Building Senior High School" width="2048" height="1536"
+                                    loading="lazy">
                                 <span class="campus-tag">Main Campus &bull; Senior High</span>
                                 <h3>Grade 11 Building</h3>
-                                <p>Dedicated hallway and classrooms for incoming Senior High School academic and TVL strands.</p>
+                                <p>Dedicated hallway and classrooms for incoming Senior High School academic and TVL
+                                    strands.</p>
                             </article>
 
                             <article class="facility-item" data-campus="main">
                                 <img src="https://abrahighschool.com/assets/uploads/facilities/facility_6979860473d8c6.62341497.jpg"
-                                    alt="Grade 12 Building Senior High School" width="2048" height="1536" loading="lazy">
+                                    alt="Grade 12 Building Senior High School" width="2048" height="1536"
+                                    loading="lazy">
                                 <span class="campus-tag">Main Campus &bull; Senior High</span>
                                 <h3>Grade 12 Building</h3>
-                                <p>Graduating Senior High School wing supporting college preparation, work immersion, and capstone research.</p>
+                                <p>Graduating Senior High School wing supporting college preparation, work immersion,
+                                    and capstone research.</p>
                             </article>
 
                             <article class="facility-item" data-campus="calot">
@@ -644,7 +689,8 @@
                                     loading="lazy">
                                 <span class="campus-tag">Calot Extension</span>
                                 <h3>Faculty &amp; Study Building</h3>
-                                <p>Faculty workrooms and collaborative student study space serving learners in Calot Tablac.</p>
+                                <p>Faculty workrooms and collaborative student study space serving learners in Calot
+                                    Tablac.</p>
                             </article>
 
                             <article class="facility-item" data-campus="calot">
@@ -653,7 +699,8 @@
                                     loading="lazy">
                                 <span class="campus-tag">Calot Extension</span>
                                 <h3>Grade 7&ndash;8 Building</h3>
-                                <p>Junior High classroom hallway supporting regular academics, Industrial Arts, and Electrical Installation.</p>
+                                <p>Junior High classroom hallway supporting regular academics, Industrial Arts, and
+                                    Electrical Installation.</p>
                             </article>
 
                             <article class="facility-item" data-campus="sinalang">
@@ -662,7 +709,8 @@
                                     loading="lazy">
                                 <span class="campus-tag">Sinalang Extension</span>
                                 <h3>Sinalang Extension Building</h3>
-                                <p>Community-anchored campus in Palao, Bangued supporting Junior High, Crop Production, and Nail Care tracks.</p>
+                                <p>Community-anchored campus in Palao, Bangued supporting Junior High, Crop Production,
+                                    and Nail Care tracks.</p>
                             </article>
                         </div>
                     </section>
@@ -680,7 +728,8 @@
                             <article class="campus-col">
                                 <span class="campus-id">DepEd ID: 305075</span>
                                 <h3>Main Campus</h3>
-                                <p class="campus-desc">Flagship campus housing Junior High (30+ sections), Special Science Curriculum, Senior High strands, Gymnasium, Library, and JICA Building.</p>
+                                <p class="campus-desc">Flagship campus housing Junior High (30+ sections), Special
+                                    Science Curriculum, Senior High strands, Gymnasium, Library, and JICA Building.</p>
                                 <dl class="campus-details">
                                     <div>
                                         <dt>Address</dt>
@@ -706,7 +755,9 @@
                             <article class="campus-col">
                                 <span class="campus-id">DepEd ID: 318704</span>
                                 <h3>Calot Extension</h3>
-                                <p class="campus-desc">Established to serve Bangued's growing communities with Junior High classes plus hands-on Industrial Arts, Cookery, and Electrical Installation training.</p>
+                                <p class="campus-desc">Established to serve Bangued's growing communities with Junior
+                                    High classes plus hands-on Industrial Arts, Cookery, and Electrical Installation
+                                    training.</p>
                                 <dl class="campus-details">
                                     <div>
                                         <dt>Address</dt>
@@ -732,7 +783,9 @@
                             <article class="campus-col">
                                 <span class="campus-id">DepEd ID: 305075</span>
                                 <h3>Sinalang Extension</h3>
-                                <p class="campus-desc">Accessible extension campus in Palao offering Junior High education with dedicated Agri-Fishery Crop Production, Cookery, and Nail Care skills.</p>
+                                <p class="campus-desc">Accessible extension campus in Palao offering Junior High
+                                    education with dedicated Agri-Fishery Crop Production, Cookery, and Nail Care
+                                    skills.</p>
                                 <dl class="campus-details">
                                     <div>
                                         <dt>Address</dt>
@@ -820,7 +873,8 @@
                                 <h2 id="faculty-heading">Faculty Directory &amp; AHS Hymn</h2>
                             </div>
 
-                            <p class="office-hours-note"><strong>Office Hours:</strong> Monday &ndash; Friday, 8:00 AM &ndash; 5:00 PM</p>
+                            <p class="office-hours-note"><strong>Office Hours:</strong> Monday &ndash; Friday, 8:00 AM
+                                &ndash; 5:00 PM</p>
 
                             <div class="table-wrap">
                                 <table class="basic-table">
@@ -833,7 +887,7 @@
                                     </thead>
                                     <tbody>
                                         <tr>
-                                            <td>Principal III &mdash; Dr. Jasmine P. Bringas, EdD</td>
+                                            <td>Principal III: Dr. Jasmine P. Bringas, EdD</td>
                                             <td>All Branches</td>
                                             <td>1</td>
                                         </tr>
@@ -865,7 +919,7 @@
                                 <span class="hymn-label">Abra High School Alma Mater Hymn</span>
                                 <p>
                                     O Alma Mater fair and dear, thy sons and daughters far and near, with hope so fond
-                                    of memories, we sing our song of love and praise&mdash;Abra High School beloved, thy
+                                    of memories, we sing our song of love and praise. Abra High School beloved, thy
                                     faithful children here we are; we'll forever remain loyal and sincere. So, unto the
                                     march, because we love you so much. Onward!
                                 </p>
@@ -879,11 +933,10 @@
         <footer class="site-footer">
             <div class="band-inner footer-top">
                 <div class="footer-brand">
-                    <img src="ahs-logo.png" alt="Abra High School Seal"
-                        width="58" height="58" loading="lazy">
+                    <img src="ahs-logo.png" alt="Abra High School Seal" width="58" height="58" loading="lazy">
                     <div>
                         <p class="footer-name">Abra High School</p>
-                        <p class="footer-blurb">Providing quality education for a brighter future&mdash;nurturing young
+                        <p class="footer-blurb">Providing quality education for a brighter future, nurturing young
                             minds, building character, and developing leaders through holistic learning and community
                             engagement.</p>
                     </div>
@@ -917,7 +970,8 @@
                     <span class="dialog-sub">Student &amp; Faculty Account</span>
                 </div>
             </div>
-            <button type="button" id="closeMyApp" class="dialog-close" aria-label="Exit portal dialog">Exit &times;</button>
+            <button type="button" id="closeMyApp" class="dialog-close" aria-label="Exit portal dialog">Exit
+                &times;</button>
         </div>
 
         <section id="register" class="modal-screen">

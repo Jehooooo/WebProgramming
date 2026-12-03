@@ -1,5 +1,5 @@
 :root {
-    color-scheme: light dark;
+    color-scheme: light;
     scrollbar-gutter: stable;
 
     --font-serif: Georgia, Cambria, "Times New Roman", Times, serif;
@@ -422,21 +422,6 @@ body {
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .switch-thumb {
     transform: translateX(13px);
     background-color: var(--gold-500);
-}
-
-@media (prefers-color-scheme: dark) {
-    :root:has(> head > meta[name="color-scheme"][content="light dark"]) .theme-switch .state-dark {
-        display: none;
-    }
-
-    :root:has(> head > meta[name="color-scheme"][content="light dark"]) .theme-switch .state-light {
-        display: inline;
-    }
-
-    :root:has(> head > meta[name="color-scheme"][content="light dark"]) .switch-thumb {
-        transform: translateX(13px);
-        background-color: var(--gold-500);
-    }
 }
 
 .nav-signin {
